@@ -35,6 +35,9 @@ const navItems = [
       <li class:list={[item.children?.length ? 'relative group' : '']}>
         <a
           href={item.href}
+          data-cta={`nav-${item.linkText.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+          data-cta-position="above_fold"
+          data-cta-type="nav"
           class="inline-block px-1.5 py-1 sm:px-3 sm:py-2 hover:underline focus:underline"
         >
           {item.linkText}
