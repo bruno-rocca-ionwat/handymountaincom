@@ -1,8 +1,16 @@
 ---
 // PostHog analytics (EU cloud, cookieless: no cookies or browser storage, so no consent banner is needed).
 // Loaded on every page from Layout.astro. Only runs on the live domain, not on Netlify previews or localhost.
-// Records page views (with utm_* tags from outreach emails) and clicks. Clicks on mailto: and tel: links
-// are also sent as cta_click events (cta_type email / call) so calls to action can be compared across sites.
+//
+// Calls to action: any link or button with data-cta="<id>" sends
+//   cta_view  - once per page view, when at least half of the button is on screen
+//   cta_click - on click
+// with cta_id, cta_position (above_fold / below_fold, as placed in the page), cta_type (quote / call / email /
+// form / link / nav), cta_text (the button language actually shown), cta_variant (A, or B when data-cta-alt
+// swapped the text), in_first_screen (true when the button sat inside the first screen at load) and page_path.
+// A quote form sent from the page also sends lead_submit with form_name and the variant of its submit button.
+// mailto: and tel: links without data-cta are still reported as cta_click with cta_id "untagged".
+// The full list of pages, tags and calls to action is in the Google Sheet "handymountain.com CTA tracking map".
 ---
 
 <script>
@@ -18,18 +26,81 @@
       disable_session_recording: true,
     });
 
+    const ctas = Array.from(document.querySelectorAll<HTMLElement>('[data-cta]'));
+    const firstScreen = new Map<HTMLElement, boolean>();
+
+    for (const el of ctas) {
+      // Button-language test: when the page gives an alternative text, show it to half of the page views.
+      const alt = el.dataset.ctaAlt;
+      if (alt && Math.random() < 0.5) {
+        el.textContent = alt;
+        el.dataset.ctaVariant = 'B';
+      } else {
+        el.dataset.ctaVariant = 'A';
+      }
+      firstScreen.set(el, el.getBoundingClientRect().top + window.scrollY < window.innerHeight);
+    }
+
+    const props = (el: HTMLElement) => ({
+      cta_id: el.dataset.cta,
+      cta_position: el.dataset.ctaPosition,
+      cta_type: el.dataset.ctaType,
+      cta_text: (el.textContent ?? '').replace(/\s+/g, ' ').trim(),
+      cta_variant: el.dataset.ctaVariant,
+      in_first_screen: firstScreen.get(el),
+      page_path: location.pathname,
+    });
+
+    if ('IntersectionObserver' in window) {
+      const seen = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            posthog.capture('cta_view', props(entry.target as HTMLElement));
+            seen.unobserve(entry.target);
+          }
+        },
+        { threshold: 0.5 }
+      );
+      ctas.forEach((el) => seen.observe(el));
+    }
+
     document.addEventListener('click', (event) => {
-      const link = (event.target as Element | null)?.closest?.('a');
+      const target = event.target as Element | null;
+      const tagged = target?.closest?.<HTMLElement>('[data-cta]');
+      if (tagged) {
+        posthog.capture('cta_click', props(tagged), { send_instantly: true });
+        return;
+      }
+      const link = target?.closest?.('a');
       if (!link) return;
       const href = link.getAttribute('href') ?? '';
       const type = href.startsWith('mailto:') ? 'email' : href.startsWith('tel:') ? 'call' : null;
-      if (!type) return;
+      if (type) {
+        posthog.capture(
+          'cta_click',
+          {
+            cta_id: 'untagged',
+            cta_type: type,
+            cta_text: (link.textContent ?? '').replace(/\s+/g, ' ').trim(),
+            page_path: location.pathname,
+          },
+          { send_instantly: true }
+        );
+      }
+    });
+
+    document.addEventListener('submit', (event) => {
+      const form = event.target as HTMLFormElement | null;
+      if (!form || form.tagName !== 'FORM') return;
+      const button = form.querySelector<HTMLElement>('[data-cta]');
       posthog.capture(
-        'cta_click',
+        'lead_submit',
         {
-          cta_id: 'untagged',
-          cta_type: type,
-          cta_text: (link.textContent ?? '').replace(/\s+/g, ' ').trim(),
+          form_name: form.getAttribute('name') ?? '',
+          cta_id: button?.dataset.cta,
+          cta_variant: button?.dataset.ctaVariant,
+          cta_text: (button?.textContent ?? '').replace(/\s+/g, ' ').trim(),
           page_path: location.pathname,
         },
         { send_instantly: true }
