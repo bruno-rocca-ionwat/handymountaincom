@@ -1,0 +1,39 @@
+---
+// PostHog analytics (EU cloud, cookieless: no cookies or browser storage, so no consent banner is needed).
+// Loaded on every page from Layout.astro. Only runs on the live domain, not on Netlify previews or localhost.
+// Records page views (with utm_* tags from outreach emails) and clicks. Clicks on mailto: and tel: links
+// are also sent as cta_click events (cta_type email / call) so calls to action can be compared across sites.
+---
+
+<script>
+  import posthog from 'posthog-js';
+
+  const LIVE_HOSTS = ['handymountain.com', 'www.handymountain.com'];
+
+  if (LIVE_HOSTS.includes(location.hostname)) {
+    posthog.init('phc_w4EvR2qFRMQJPg8gE2JLgXMwBqu4AHUZQv8gKSNCicCx', {
+      api_host: 'https://eu.i.posthog.com',
+      cookieless_mode: 'always',
+      person_profiles: 'identified_only',
+      disable_session_recording: true,
+    });
+
+    document.addEventListener('click', (event) => {
+      const link = (event.target as Element | null)?.closest?.('a');
+      if (!link) return;
+      const href = link.getAttribute('href') ?? '';
+      const type = href.startsWith('mailto:') ? 'email' : href.startsWith('tel:') ? 'call' : null;
+      if (!type) return;
+      posthog.capture(
+        'cta_click',
+        {
+          cta_id: 'untagged',
+          cta_type: type,
+          cta_text: (link.textContent ?? '').replace(/\s+/g, ' ').trim(),
+          page_path: location.pathname,
+        },
+        { send_instantly: true }
+      );
+    });
+  }
+</script>

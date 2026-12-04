@@ -20,6 +20,7 @@
         "blobshape": "^1.0.0",
         "marked": "^17.0.0",
         "marked-shiki": "^1.2.1",
+        "posthog-js": "^1.457.10",
         "react": "^19.2.0",
         "react-dom": "^19.2.0",
         "tailwindcss": "^4.1.16",
