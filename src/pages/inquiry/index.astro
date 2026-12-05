@@ -1,0 +1,125 @@
+---
+// Inquiry intake: a short form that gives the customer a reference number (HM-12345) and a place in the
+// call-back line. The reference ties together their photos, our quote and every message after.
+import Layout from '../../layouts/Layout.astro';
+
+const PHONE_DISPLAY = '760-972-1009';
+const PHONE_TEL = 'tel:7609721009';
+const input = 'w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 text-white placeholder-slate-400 focus:outline-none focus:border-primary';
+---
+
+<Layout title="Request a call back | Handy Mountain">
+  <section class="max-w-2xl">
+    <h1 class="mb-4">Get in line for a call back</h1>
+    <p class="mb-8 text-lg text-slate-200">
+      Tell us what needs doing. You get a reference number right away, and we call back in the order inquiries arrive.
+      Rather talk now? Call <a data-cta="inquiry-hero-call" data-cta-position="above_fold" data-cta-type="call" href={PHONE_TEL} class="text-primary">{PHONE_DISPLAY}</a>.
+    </p>
+
+    <form id="inquiry-form" name="inquiry" class="space-y-4" novalidate>
+      <p class="hidden" aria-hidden="true"><label>Leave empty <input name="company" tabindex="-1" autocomplete="off" /></label></p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <label class="block"><span class="mb-1 block text-sm font-semibold">Name *</span>
+          <input name="name" required autocomplete="name" class={input} /></label>
+        <label class="block"><span class="mb-1 block text-sm font-semibold">Phone *</span>
+          <input name="phone" type="tel" required autocomplete="tel" class={input} /></label>
+        <label class="block"><span class="mb-1 block text-sm font-semibold">Email</span>
+          <input name="email" type="email" autocomplete="email" class={input} /></label>
+        <label class="block"><span class="mb-1 block text-sm font-semibold">Address or area</span>
+          <input name="address" autocomplete="street-address" class={input} /></label>
+      </div>
+      <label class="block"><span class="mb-1 block text-sm font-semibold">What needs doing? *</span>
+        <textarea name="details" rows="4" required placeholder="e.g. Fix a sticking front door and mount a TV in the living room" class={input + ' resize-y'}></textarea></label>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <label class="block"><span class="mb-1 block text-sm font-semibold">When?</span>
+          <select name="timing" class={input}>
+            <option>As soon as possible</option>
+            <option>This week</option>
+            <option>This month</option>
+            <option>Flexible</option>
+          </select></label>
+        <label class="block"><span class="mb-1 block text-sm font-semibold">Photos (optional, up to 6)</span>
+          <input name="photos" type="file" accept="image/*" multiple class={input + ' py-2 file:mr-3 file:rounded file:border-0 file:bg-slate-600 file:px-3 file:py-1 file:text-white'} /></label>
+      </div>
+      <p id="inquiry-error" class="hidden rounded-lg border border-primary/60 bg-primary/10 px-4 py-3 text-sm" role="alert"></p>
+      <button type="submit" class="btn btn-lg w-full sm:w-auto" data-cta="inquiry-submit" data-cta-position="above_fold" data-cta-type="form">Get my reference number</button>
+    </form>
+
+    <div id="inquiry-done" class="hidden rounded-2xl border border-slate-600 bg-slate-900/70 p-6 sm:p-8" aria-live="polite">
+      <p class="text-sm uppercase tracking-widest text-slate-300">Your reference number</p>
+      <p class="my-2 flex flex-wrap items-center gap-4">
+        <span id="done-ref" class="font-mono text-5xl font-bold tracking-wider text-primary sm:text-6xl"></span>
+        <button id="copy-ref" type="button" class="rounded border border-slate-500 px-3 py-1 text-sm hover:bg-slate-800">Copy</button>
+      </p>
+      <p id="done-position" class="mb-4 text-lg"></p>
+      <p class="mb-6 text-slate-200">
+        Put this number in the subject of any text or email you send us, and we'll quote it on every reply, quote and invoice.
+        Write it down or take a screenshot.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a id="done-text" data-cta="inquiry-done-text" data-cta-position="above_fold" data-cta-type="call" class="btn" href="#">Text us photos</a>
+        <a id="done-email" data-cta="inquiry-done-email" data-cta-position="above_fold" data-cta-type="email" class="btn bg-slate-200" href="#">Email us</a>
+        <a id="done-status" data-cta="inquiry-done-status" data-cta-position="above_fold" data-cta-type="link" class="btn bg-slate-200" href="/inquiry/status">Check status or add photos</a>
+      </div>
+    </div>
+
+    <p class="mt-10 text-sm text-slate-300">
+      Already have a reference number? <a data-cta="inquiry-status-link" data-cta-position="below_fold" data-cta-type="link" href="/inquiry/status">Check your place in line or send more photos</a>.
+    </p>
+  </section>
+</Layout>
+
+<script>
+  import { withShrunkPhotos } from '../../lib/photos-client';
+
+  const form = document.getElementById('inquiry-form') as HTMLFormElement;
+  const error = document.getElementById('inquiry-error')!;
+  const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+  const ordinal = (n: number) => n + (['th', 'st', 'nd', 'rd'][((n % 100) - 20) % 10] || ['th', 'st', 'nd', 'rd'][n % 100] || 'th');
+
+  const showError = (message: string) => {
+    error.textContent = message;
+    error.classList.remove('hidden');
+  };
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    error.classList.add('hidden');
+    if (!form.reportValidity()) return;
+
+    const label = button.textContent;
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    try {
+      const data = new FormData(form);
+      const photoCount = await withShrunkPhotos(data, 6);
+      if (photoCount) button.textContent = `Sending ${photoCount} photo${photoCount > 1 ? 's' : ''}…`;
+      const res = await fetch('/api/inquiry', { method: 'POST', body: data });
+      const result = await res.json().catch(() => ({ error: 'Something went wrong.' }));
+      if (!res.ok || !result.ref) throw new Error(result.error || 'Something went wrong.');
+      showDone(result.ref, result.position);
+    } catch (e) {
+      showError(`${(e as Error).message} You can also call or text 760-972-1009.`);
+      button.disabled = false;
+      button.textContent = label;
+    }
+  });
+
+  function showDone(ref: string, position: number | null) {
+    document.getElementById('done-ref')!.textContent = ref;
+    document.getElementById('done-position')!.textContent = position
+      ? `You're ${ordinal(position)} in line for a call back.`
+      : "You're in line for a call back.";
+    (document.getElementById('done-text') as HTMLAnchorElement).href = `sms:7609721009?&body=${encodeURIComponent(ref + ' - ')}`;
+    (document.getElementById('done-email') as HTMLAnchorElement).href = `mailto:bruno@handymountain.com?subject=${encodeURIComponent(ref)}`;
+    (document.getElementById('done-status') as HTMLAnchorElement).href = `/inquiry/status?ref=${encodeURIComponent(ref)}`;
+    document.getElementById('copy-ref')!.onclick = (e) => {
+      navigator.clipboard?.writeText(ref);
+      (e.currentTarget as HTMLElement).textContent = 'Copied';
+    };
+    form.classList.add('hidden');
+    const done = document.getElementById('inquiry-done')!;
+    done.classList.remove('hidden');
+    done.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+</script>

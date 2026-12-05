@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+  <body>
+    <!-- Static copy of the "inquiry" form so Netlify registers it. The site's /api/inquiry endpoint posts each new
+         inquiry here; set up the email notification for this form under Netlify > Forms > Form notifications. -->
+    <form name="inquiry" data-netlify="true" hidden>
+      <input type="hidden" name="form-name" value="inquiry" />
+      <input type="hidden" name="subject" />
+      <input type="text" name="reference" />
+      <input type="text" name="name" />
+      <input type="tel" name="phone" />
+      <input type="email" name="email" />
+      <input type="text" name="address" />
+      <textarea name="details"></textarea>
+      <input type="text" name="timing" />
+      <input type="text" name="photos" />
+      <input type="text" name="queue-position" />
+      <input type="text" name="open-in-queue" />
+    </form>
+  </body>
+</html>
