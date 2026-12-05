@@ -1,0 +1,223 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+/* =========================================================
+   Landing page for property-manager outreach.
+   Goal: inbound phone calls. Every call button is tagged with data-cta
+   so PostHog reports views and clicks per button (see Analytics.astro).
+   Edit the phone number and hours here only.
+   ========================================================= */
+const PHONE_DISPLAY = '760-972-1009';
+const PHONE_TEL = 'tel:7609721009';
+const HOURS = 'Mon–Sat, 7am–7pm';
+
+const usps = [
+  {
+    kicker: 'More uptime',
+    title: 'Keep every night bookable',
+    body: 'We fix it inside your turnover window, so a broken lock, a dead furnace or a frozen pipe never turns into a blocked calendar or a refund. One visit clears the whole list, not one ticket at a time.',
+  },
+  {
+    kicker: 'Better ratings',
+    title: 'Protect your 5 stars',
+    body: 'Guests notice the scuffed wall, the cold bedroom and the smart lock that will not open. We catch and fix the small things before check-in, so reviews talk about the stay, not the repairs.',
+  },
+  {
+    kicker: 'More efficient management',
+    title: 'One call instead of five vendors',
+    body: 'We take tasks straight from the tools you already use and report back there when they are done. Your team stops chasing contractors and starts managing more doors.',
+  },
+];
+
+const timeline = [
+  { time: '10:00 AM', source: 'Guests check out', task: 'We arrive with the day\'s list from Hostaway and Breezeway.' },
+  { time: '10:15 AM', source: 'Hostaway', task: 'Touch up paint in every room.' },
+  { time: '11:00 AM', source: 'Hostaway', task: 'Check that every shower and sink drains properly.' },
+  { time: '11:45 AM', source: 'Hostaway', task: 'Check the furnace, filters and heat tape before the next cold snap.' },
+  { time: '12:30 PM', source: 'Breezeway', task: 'Re-hang the ski closet door with loose hinges.' },
+  { time: '1:15 PM', source: 'Breezeway', task: 'Get the Ring security system back online.' },
+  { time: '3:00 PM', source: 'Ready', task: 'Every task closed out with photos. Ready to greet guests.' },
+];
+
+const tools = ['Hostaway', 'Breezeway', 'Slack', 'Asana', 'Your calendar'];
+
+const services = [
+  { label: 'Turnover punch lists & touch-up painting', href: '/Expertise/2' },
+  { label: 'Wall repair after guest damage', href: '/Expertise/1' },
+  { label: 'Smart locks, doors & keyless entry', href: '/Expertise/9' },
+  { label: 'Door repair & sticking doors', href: '/Expertise/5' },
+  { label: 'Cameras & security systems', href: '/Expertise/10' },
+  { label: 'Heating & cooling: furnaces, filters, freeze checks', href: '/Expertise/7' },
+  { label: 'Plumbing: drains, faucets, frozen-pipe prevention', href: '/Expertise/3' },
+  { label: 'Electrical: fixtures, outlets, heat tape', href: '/Expertise/4' },
+  { label: 'Shutters & blinds', href: '/Expertise/6' },
+  { label: 'Exterior walls & stucco', href: '/Expertise/8' },
+]
+
+const steps = [
+  { n: '1', title: 'Call us', body: 'Tell us about your portfolio and what keeps breaking. Ten minutes is enough.' },
+  { n: '2', title: 'Walk-through', body: 'We visit a property, fix what we find, and show you how we report back.' },
+  { n: '3', title: 'Plug us in', body: 'We join your task tool and calendar, and turnovers start running themselves.' },
+];
+
+const callBtn =
+  'inline-flex items-center justify-center gap-2 rounded-lg bg-primary text-primary-content font-bold no-underline transition hover:bg-primary/85';
+---
+
+<Layout title="Handyman for Mountain Short-Term Rental & Property Managers | HandyMountain">
+  <div class="flex flex-col gap-16 pb-24 sm:gap-24 sm:pb-0">
+
+    <!-- HERO -->
+    <section class="text-center">
+      <p class="mb-4 text-sm font-semibold tracking-widest uppercase text-primary">
+        For short-term rental &amp; property managers
+      </p>
+      <h1 class="max-w-3xl mx-auto mb-6">
+        More booked nights. Better reviews. Less time chasing repairs.
+      </h1>
+      <p class="max-w-2xl mx-auto mb-10 text-lg text-slate-300 sm:text-xl">
+        HandyMountain is the maintenance team that works inside your turnover window, takes tasks from the tools you
+        already use, and leaves every property ready for the next guest.
+      </p>
+      <a
+        data-cta="pm-hero-call"
+        data-cta-position="above_fold"
+        data-cta-type="call"
+        data-cta-alt={`Talk to us: ${PHONE_DISPLAY}`}
+        href={PHONE_TEL}
+        class={`${callBtn} px-8 py-5 text-xl sm:text-2xl shadow-lg shadow-black/30`}
+      >
+        &#128222; Call {PHONE_DISPLAY}
+      </a>
+      <p class="mt-4 text-sm text-slate-400">{HOURS} · Mountain rentals &amp; cabins</p>
+    </section>
+
+    <!-- THREE USPs -->
+    <section aria-labelledby="why">
+      <h2 id="why" class="mb-8 text-center">What you get when we run your maintenance</h2>
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+        {usps.map((u) => (
+          <div class="flex flex-col p-6 border rounded-xl bg-slate-900/60 border-slate-700">
+            <p class="mb-2 text-sm font-semibold tracking-wider uppercase text-primary">{u.kicker}</p>
+            <h3 class="mb-3 text-xl font-bold">{u.title}</h3>
+            <p class="text-sm leading-relaxed text-slate-300">{u.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- TURNOVER DAY -->
+    <section aria-labelledby="day">
+      <h2 id="day" class="mb-2">A turnover day with HandyMountain</h2>
+      <p class="mb-8 text-slate-300">Five open tasks at checkout. Ready for guests by 3:00 PM.</p>
+      <ol class="relative border-l-2 border-slate-600 ml-3">
+        {timeline.map((t, i) => (
+          <li class="mb-6 ml-6 last:mb-0">
+            <span
+              class={[
+                'absolute -left-[9px] mt-1.5 h-4 w-4 rounded-full border-2',
+                i === timeline.length - 1 ? 'bg-green-400 border-green-400' : 'bg-complementary border-primary',
+              ]}
+            />
+            <p class="text-sm font-semibold text-primary">
+              {t.time} <span class="ml-2 font-normal text-slate-400">{t.source}</span>
+            </p>
+            <p class={i === timeline.length - 1 ? 'font-bold text-green-300' : 'text-slate-200'}>{t.task}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- MID CTA -->
+    <section class="flex flex-col items-center gap-6 p-8 text-center border rounded-xl sm:flex-row sm:text-left sm:justify-between bg-primary/10 border-primary/40">
+      <div>
+        <h2 class="mb-1 text-xl sm:text-2xl">Have a cabin that keeps losing nights?</h2>
+        <p class="text-slate-300">Call and tell us about it. We will tell you how we would fix it.</p>
+      </div>
+      <a
+        data-cta="pm-mid-call"
+        data-cta-position="below_fold"
+        data-cta-type="call"
+        href={PHONE_TEL}
+        class={`${callBtn} px-6 py-4 text-lg shrink-0`}
+      >
+        &#128222; {PHONE_DISPLAY}
+      </a>
+    </section>
+
+    <!-- TOOLS -->
+    <section aria-labelledby="tools" class="text-center">
+      <h2 id="tools" class="mb-3">We work in your tools, not ours</h2>
+      <p class="max-w-2xl mx-auto mb-8 text-slate-300">
+        Tasks come in from your property management software. Updates and photos go back to the same place.
+        We schedule around your booking calendar so every property keeps earning.
+      </p>
+      <ul class="flex flex-wrap justify-center gap-3">
+        {tools.map((t) => (
+          <li class="px-4 py-2 text-sm font-semibold border rounded-full border-slate-600 bg-slate-900/60">{t}</li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- SERVICES -->
+    <section aria-labelledby="handle">
+      <h2 id="handle" class="mb-3">What we handle</h2>
+      <p class="mb-6 text-slate-300">
+        Mountain homes take a beating from snow, freeze-thaw and heavy guest traffic. We keep the list short.
+      </p>
+      <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {services.map((s) => (
+          <li class="flex items-start gap-3">
+            <span class="font-bold text-green-400 shrink-0">&#10003;</span>
+            <a href={s.href} class="no-underline text-slate-200 hover:text-white hover:underline">{s.label}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- HOW IT STARTS -->
+    <section aria-labelledby="start">
+      <h2 id="start" class="mb-8 text-center">Getting started takes one call</h2>
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
+        {steps.map((s) => (
+          <div class="p-6 text-center border rounded-xl bg-slate-900/60 border-slate-700">
+            <p class="flex items-center justify-center w-10 h-10 mx-auto mb-3 text-lg font-bold rounded-full bg-primary text-primary-content">{s.n}</p>
+            <h3 class="mb-2 text-lg font-bold">{s.title}</h3>
+            <p class="text-sm text-slate-300">{s.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="px-6 py-12 text-center border rounded-xl bg-slate-900/70 border-slate-700">
+      <h2 class="mb-3">Let's keep your properties earning</h2>
+      <p class="max-w-xl mx-auto mb-8 text-slate-300">
+        Managing a handful of units or a full portfolio? Call for portfolio pricing and a free walk-through.
+      </p>
+      <a
+        data-cta="pm-final-call"
+        data-cta-position="below_fold"
+        data-cta-type="call"
+        href={PHONE_TEL}
+        class={`${callBtn} px-8 py-5 text-xl sm:text-2xl`}
+      >
+        &#128222; Call {PHONE_DISPLAY}
+      </a>
+      <p class="mt-4 text-sm text-slate-400">{HOURS}</p>
+    </section>
+  </div>
+
+  <!-- STICKY CALL BAR (phones only) -->
+  <div class="fixed inset-x-0 bottom-0 z-40 p-3 border-t sm:hidden bg-gray-950/95 border-slate-700 backdrop-blur">
+    <a
+      data-cta="pm-sticky-call"
+      data-cta-position="above_fold"
+      data-cta-type="call"
+      href={PHONE_TEL}
+      class={`${callBtn} w-full px-4 py-4 text-lg`}
+    >
+      &#128222; Call {PHONE_DISPLAY}
+    </a>
+  </div>
+</Layout>
