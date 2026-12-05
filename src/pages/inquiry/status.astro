@@ -15,7 +15,7 @@ const input = 'w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 
       <label class="block"><span class="mb-1 block text-sm font-semibold">Reference number</span>
         <input name="ref" required placeholder="HM-48271" autocapitalize="characters" class={input + ' font-mono'} /></label>
       <label class="block"><span class="mb-1 block text-sm font-semibold">Phone, last 4 digits</span>
-        <input name="phone4" required inputmode="numeric" maxlength="4" pattern="\d{4}" placeholder="1234" class={input} /></label>
+        <input name="phone4" required inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="1234" class={input} /></label>
       <button class="btn btn-lg" data-cta="status-lookup" data-cta-position="above_fold" data-cta-type="form">Look it up</button>
     </form>
 
