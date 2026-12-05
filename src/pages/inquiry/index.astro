@@ -16,7 +16,7 @@ const input = 'w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 
       Rather talk now? Call <a data-cta="inquiry-hero-call" data-cta-position="above_fold" data-cta-type="call" href={PHONE_TEL} class="text-primary">{PHONE_DISPLAY}</a>.
     </p>
 
-    <form id="inquiry-form" name="inquiry" class="space-y-4" novalidate>
+    <form id="inquiry-form" name="inquiry" method="post" action="/api/inquiry" enctype="multipart/form-data" class="space-y-4" novalidate>
       <p class="hidden" aria-hidden="true"><label>Leave empty <input name="company" tabindex="-1" autocomplete="off" /></label></p>
       <div class="grid gap-4 sm:grid-cols-2">
         <label class="block"><span class="mb-1 block text-sm font-semibold">Name *</span>
