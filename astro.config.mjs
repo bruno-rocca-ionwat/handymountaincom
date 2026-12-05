@@ -6,7 +6,8 @@ import tailwindcss from '@tailwindcss/vite';
 // https://astro.build/config
 export default defineConfig({
     redirects: {
-        '/propertymanagerstest': '/propertymanagers'
+        '/propertymanagerstest': '/propertymanagers',
+        '/blobs': '/inquiry'
     },
     vite: {
         plugins: [tailwindcss()]

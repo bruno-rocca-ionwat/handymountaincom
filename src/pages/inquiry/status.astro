@@ -1,0 +1,98 @@
+---
+// Customer lookup by reference number + last 4 digits of their phone: status, place in line, our message
+// (for example the quote), and a way to send more photos under the same reference.
+import Layout from '../../layouts/Layout.astro';
+
+const input = 'w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 text-white placeholder-slate-400 focus:outline-none focus:border-primary';
+---
+
+<Layout title="Check your inquiry | Handy Mountain">
+  <section class="max-w-2xl">
+    <h1 class="mb-4">Check your inquiry</h1>
+    <p class="mb-8 text-lg text-slate-200">Enter the reference number you got (like HM-48271) and the last 4 digits of the phone number you gave us.</p>
+
+    <form id="lookup-form" class="mb-8 grid gap-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+      <label class="block"><span class="mb-1 block text-sm font-semibold">Reference number</span>
+        <input name="ref" required placeholder="HM-48271" autocapitalize="characters" class={input + ' font-mono'} /></label>
+      <label class="block"><span class="mb-1 block text-sm font-semibold">Phone, last 4 digits</span>
+        <input name="phone4" required inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="1234" class={input} /></label>
+      <button class="btn btn-lg" data-cta="status-lookup" data-cta-position="above_fold" data-cta-type="form">Look it up</button>
+    </form>
+
+    <p id="lookup-error" class="hidden rounded-lg border border-primary/60 bg-primary/10 px-4 py-3 text-sm" role="alert"></p>
+
+    <div id="lookup-result" class="hidden space-y-4 rounded-2xl border border-slate-600 bg-slate-900/70 p-6 sm:p-8" aria-live="polite">
+      <p class="font-mono text-4xl font-bold tracking-wider text-primary" id="r-ref"></p>
+      <p class="text-lg"><span class="font-semibold">Status:</span> <span id="r-status"></span></p>
+      <p id="r-message" class="hidden whitespace-pre-line rounded-lg bg-slate-800 p-4"></p>
+      <p class="text-sm text-slate-300" id="r-meta"></p>
+
+      <form id="photo-form" class="space-y-3 border-t border-slate-700 pt-4">
+        <label class="block"><span class="mb-1 block font-semibold">Send more photos</span>
+          <input name="photos" type="file" accept="image/*" multiple required class={input + ' py-2 file:mr-3 file:rounded file:border-0 file:bg-slate-600 file:px-3 file:py-1 file:text-white'} /></label>
+        <button class="btn" data-cta="status-add-photos" data-cta-position="above_fold" data-cta-type="form">Upload photos</button>
+        <p id="photo-msg" class="text-sm"></p>
+      </form>
+    </div>
+
+    <p class="mt-10 text-sm text-slate-300">
+      No reference number yet? <a data-cta="status-new-inquiry" data-cta-position="below_fold" data-cta-type="link" href="/inquiry">Get in line for a call back</a>
+      or call <a data-cta="status-call" data-cta-position="below_fold" data-cta-type="call" href="tel:7609721009">760-972-1009</a>.
+    </p>
+  </section>
+</Layout>
+
+<script>
+  import { withShrunkPhotos } from '../../lib/photos-client';
+
+  const lookup = document.getElementById('lookup-form') as HTMLFormElement;
+  const photoForm = document.getElementById('photo-form') as HTMLFormElement;
+  const error = document.getElementById('lookup-error')!;
+  const result = document.getElementById('lookup-result')!;
+  const $ = (id: string) => document.getElementById(id)!;
+  let current = { ref: '', phone4: '' };
+
+  const params = new URLSearchParams(location.search);
+  if (params.get('ref')) (lookup.elements.namedItem('ref') as HTMLInputElement).value = params.get('ref')!;
+
+  async function load() {
+    error.classList.add('hidden');
+    const res = await fetch(`/api/inquiry?${new URLSearchParams(current)}`);
+    const data = await res.json().catch(() => ({ error: 'Something went wrong.' }));
+    if (!res.ok) {
+      result.classList.add('hidden');
+      error.textContent = data.error;
+      error.classList.remove('hidden');
+      return;
+    }
+    $('r-ref').textContent = data.ref;
+    $('r-status').textContent = data.position ? `In line for a call back, number ${data.position}` : data.status;
+    $('r-message').textContent = data.messageToCustomer ? `From Handy Mountain:\n${data.messageToCustomer}` : '';
+    $('r-message').classList.toggle('hidden', !data.messageToCustomer);
+    $('r-meta').textContent = `Sent ${new Date(data.createdAt).toLocaleString()} · ${data.photos} photo${data.photos === 1 ? '' : 's'} on file`;
+    result.classList.remove('hidden');
+  }
+
+  lookup.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(lookup);
+    current = { ref: String(data.get('ref')), phone4: String(data.get('phone4')) };
+    load();
+  });
+
+  photoForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const msg = $('photo-msg');
+    const data = new FormData(photoForm);
+    const count = await withShrunkPhotos(data, 6);
+    if (!count) return;
+    data.set('ref', current.ref);
+    data.set('phone4', current.phone4);
+    msg.textContent = `Uploading ${count} photo${count > 1 ? 's' : ''}…`;
+    const res = await fetch('/api/inquiry/photos', { method: 'POST', body: data });
+    const out = await res.json().catch(() => ({ error: 'Upload failed.' }));
+    msg.textContent = res.ok ? `Thanks, ${out.saved} photo${out.saved === 1 ? '' : 's'} added.` : out.error;
+    photoForm.reset();
+    if (res.ok) load();
+  });
+</script>

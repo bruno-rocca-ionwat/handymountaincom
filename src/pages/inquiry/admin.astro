@@ -1,0 +1,108 @@
+---
+// Bruno's call-back queue. Needs the admin key (Netlify env var INQUIRY_ADMIN_KEY); the browser remembers it.
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Inquiry queue | Handy Mountain">
+  <section>
+    <h1 class="mb-6">Inquiry queue</h1>
+    <form id="key-form" class="mb-8 flex max-w-md gap-3">
+      <input name="key" type="password" placeholder="Admin key" required class="w-full rounded-lg border border-slate-600 bg-slate-700 px-4 py-2 text-white" />
+      <button class="btn">Open</button>
+    </form>
+    <p id="admin-error" class="mb-6 hidden rounded-lg border border-primary/60 bg-primary/10 px-4 py-3 text-sm"></p>
+    <label id="filter-wrap" class="mb-4 hidden items-center gap-2 text-sm"><input id="show-all" type="checkbox" /> Show finished and closed inquiries too</label>
+    <div id="list" class="space-y-4"></div>
+  </section>
+</Layout>
+
+<script>
+  const keyForm = document.getElementById('key-form') as HTMLFormElement;
+  const list = document.getElementById('list')!;
+  const err = document.getElementById('admin-error')!;
+  const showAll = document.getElementById('show-all') as HTMLInputElement;
+  let key = localStorage.getItem('hm-admin-key') ?? '';
+  let data: any = null;
+
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+  keyForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    key = String(new FormData(keyForm).get('key'));
+    load();
+  });
+  showAll.addEventListener('change', render);
+
+  async function load() {
+    err.classList.add('hidden');
+    const res = await fetch('/api/inquiry/admin', { headers: { 'x-admin-key': key } });
+    const out = await res.json().catch(() => ({ error: 'Could not load the queue.' }));
+    if (!res.ok) {
+      err.textContent = out.error;
+      err.classList.remove('hidden');
+      return;
+    }
+    localStorage.setItem('hm-admin-key', key);
+    keyForm.classList.add('hidden');
+    document.getElementById('filter-wrap')!.classList.replace('hidden', 'flex');
+    data = out;
+    render();
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }
+
+  function render() {
+    const items = data.inquiries.filter((q: any) => showAll.checked || !['Done', 'Closed'].includes(q.status));
+    items.sort((a: any, b: any) => (a.position ?? 1e9) - (b.position ?? 1e9) || (a.createdAt < b.createdAt ? 1 : -1));
+    if (!items.length) list.innerHTML = '<p>No open inquiries.</p>';
+    else list.innerHTML = items.map(card).join('');
+  }
+
+  function card(q: any) {
+    const tel = q.phone.replace(/[^\d+]/g, '');
+    const photos = q.photos
+      .map((id: string) => {
+        const src = `/api/inquiry/photo?key=${encodeURIComponent(key)}&id=${encodeURIComponent(id)}`;
+        return `<a href="${src}" target="_blank"><img src="${src}" loading="lazy" class="h-24 w-24 rounded object-cover" alt=""></a>`;
+      })
+      .join('');
+    return `
+      <article id="${q.ref}" class="rounded-xl border border-slate-600 bg-slate-900/70 p-5" data-ref="${q.ref}">
+        <header class="mb-3 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <span class="font-mono text-2xl font-bold text-primary">${q.ref}</span>
+          ${q.position ? `<span class="rounded bg-primary px-2 py-0.5 text-sm font-semibold text-primary-content">#${q.position} in line</span>` : ''}
+          <span class="text-sm text-slate-300">${new Date(q.createdAt).toLocaleString()}</span>
+        </header>
+        <p class="font-semibold">${esc(q.name)} · <a href="tel:${tel}">${esc(q.phone)}</a>${q.email ? ` · <a href="mailto:${esc(q.email)}?subject=${q.ref}">${esc(q.email)}</a>` : ''}</p>
+        <p class="text-sm text-slate-300">${esc(q.address || 'No address given')} · ${esc(q.timing)}</p>
+        <p class="my-3 whitespace-pre-line">${esc(q.details)}</p>
+        ${photos ? `<div class="mb-3 flex flex-wrap gap-2">${photos}</div>` : ''}
+        <div class="grid gap-3 sm:grid-cols-[12rem_1fr_1fr]">
+          <select name="status" class="rounded border border-slate-600 bg-slate-700 px-3 py-2">
+            ${data.statuses.map((s: string) => `<option ${s === q.status ? 'selected' : ''}>${s}</option>`).join('')}
+          </select>
+          <textarea name="messageToCustomer" rows="2" placeholder="Message the customer sees (e.g. the quote)" class="rounded border border-slate-600 bg-slate-700 px-3 py-2">${esc(q.messageToCustomer)}</textarea>
+          <textarea name="internalNote" rows="2" placeholder="Internal note" class="rounded border border-slate-600 bg-slate-700 px-3 py-2">${esc(q.internalNote)}</textarea>
+        </div>
+        <button class="btn mt-3" data-save>Save</button> <span class="text-sm" data-msg></span>
+      </article>`;
+  }
+
+  list.addEventListener('click', async (e) => {
+    const btn = (e.target as HTMLElement).closest('[data-save]');
+    if (!btn) return;
+    const art = btn.closest('article')!;
+    const field = (n: string) => (art.querySelector(`[name=${n}]`) as HTMLInputElement).value;
+    const msg = art.querySelector('[data-msg]')!;
+    msg.textContent = 'Saving…';
+    const res = await fetch('/api/inquiry/admin', {
+      method: 'POST',
+      headers: { 'x-admin-key': key, 'content-type': 'application/json' },
+      body: JSON.stringify({ ref: art.dataset.ref, status: field('status'), messageToCustomer: field('messageToCustomer'), internalNote: field('internalNote') })
+    });
+    const out = await res.json().catch(() => ({}));
+    msg.textContent = res.ok ? 'Saved' : out.error || 'Save failed';
+    if (res.ok) load();
+  });
+
+  if (key) load();
+</script>
