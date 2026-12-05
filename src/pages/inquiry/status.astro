@@ -54,6 +54,13 @@ const input = 'w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 
 
   const params = new URLSearchParams(location.search);
   if (params.get('ref')) (lookup.elements.namedItem('ref') as HTMLInputElement).value = params.get('ref')!;
+  try {
+    const last = JSON.parse(sessionStorage.getItem('inquiry-last') ?? 'null');
+    if (last?.ref && last.ref === params.get('ref') && last.phone4?.length === 4) {
+      (lookup.elements.namedItem('phone4') as HTMLInputElement).value = last.phone4;
+      queueMicrotask(() => lookup.requestSubmit());
+    }
+  } catch {}
 
   async function load() {
     error.classList.add('hidden');
