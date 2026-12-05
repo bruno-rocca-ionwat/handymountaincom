@@ -1,0 +1,279 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+/* =========================================================
+   EDIT ONLY THIS LIST — title + caption for each image
+   Keys must match EXACT filenames in:
+     /src/assets/expertise files/11/
+   ========================================================= */
+const texts: Record<string, { title: string; caption: string }> = {
+  // No images yet — drop files into the matching /src/assets/expertise files/ folder.
+};
+/* ===== END OF EDITABLE SECTION ===== */
+
+function byFilename(pathA: string, pathB: string) {
+  const name = (p: string) => p.split('/').pop() ?? p;
+  return name(pathA).localeCompare(name(pathB), undefined, { numeric: true, sensitivity: 'base' });
+}
+
+const raw = import.meta.glob<{ default: { src: string } }>(
+  '../../assets/expertise files/11/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
+  { eager: true }
+);
+
+const slides = Object.entries(raw)
+  .sort(([a], [b]) => byFilename(a, b))
+  .map(([path, mod]) => {
+    const filename = path.split('/').pop() ?? path;
+    const t = texts[filename] ?? { title: "", caption: "" };
+    return { src: mod.default.src, filename, title: t.title, caption: t.caption };
+  });
+
+const captionsJSON = JSON.stringify(slides.map(s => ({ title: s.title, caption: s.caption })));
+---
+<Layout title="Washer & Dryer Repair Mountain Homes | HandyMountain">
+    <div class="flex flex-col gap-12 sm:gap-16">
+
+        <!-- HERO -->
+        <section class="rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 p-8 sm:p-12 text-center border border-slate-700">
+            <p class="text-blue-400 font-semibold text-sm uppercase tracking-widest mb-3">
+                Mountain Homes &amp; Cabins
+            </p>
+            <h1 class="text-3xl sm:text-4xl font-bold text-white mb-4">
+                Back to Clean Clothes — Without the Laundromat
+            </h1>
+            <p class="text-lg text-slate-300 mb-8 max-w-2xl mx-auto">
+                Same-week washer and dryer repair across our mountain communities — most repairs completed in a single visit.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a data-cta="hero-quote" data-cta-position="above_fold" data-cta-type="quote" href="#quote"
+                   class="inline-block bg-blue-600 hover:bg-blue-500 text-white font-bold px-8 py-4 rounded-lg text-lg transition">
+                    Call for Same-Week Service
+                </a>
+                <a data-cta="hero-call" data-cta-position="above_fold" data-cta-type="call" href="tel:7609721009"
+                   class="inline-block bg-white hover:bg-slate-100 text-slate-900 font-bold px-8 py-4 rounded-lg text-lg transition">
+                    &#128222; 760-972-1009
+                </a>
+            </div>
+        </section>
+
+        <!-- PAIN POINTS -->
+        <section>
+            <h2 class="text-2xl font-bold text-white mb-8 text-center">Sound Familiar?</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div class="bg-slate-800 rounded-xl p-6 border border-slate-700">
+                    <h3 class="font-bold text-white text-lg mb-2">Laundromat trips add up fast</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">Every week your washer is down costs you $20–$40 in laundromat fees plus hours of time. Most repairs cost less than a month of laundromat trips.</p>
+                </div>
+                <div class="bg-slate-800 rounded-xl p-6 border border-slate-700">
+                    <h3 class="font-bold text-white text-lg mb-2">Before you buy new — call us first</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">A new washer runs $600–$1,500. A drum bearing, lid switch, or water inlet valve is a fraction of that. We diagnose first so you know your options.</p>
+                </div>
+                <div class="bg-slate-800 rounded-xl p-6 border border-slate-700">
+                    <h3 class="font-bold text-white text-lg mb-2">Rental unit down? Every day costs you</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">For landlords and STR hosts, a broken washer means guest complaints and lost bookings. We prioritize rental calls — fast turnaround guaranteed.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHY HANDYMOUNTAIN -->
+        <section class="bg-slate-800 rounded-xl p-8 border border-slate-700">
+            <h2 class="text-2xl font-bold text-white mb-6 text-center">
+                Why Mountain Homeowners Choose HandyMountain
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="flex items-start gap-3">
+                    <span class="text-green-400 font-bold text-lg flex-shrink-0">&#10003;</span>
+                    <p class="text-slate-300 text-sm leading-relaxed">Serving mountain homes, cabins, and vacation rentals across our mountain communities</p>
+                </div>
+                <div class="flex items-start gap-3">
+                    <span class="text-green-400 font-bold text-lg flex-shrink-0">&#10003;</span>
+                    <p class="text-slate-300 text-sm leading-relaxed">Licensed, insured &amp; background-checked technicians</p>
+                </div>
+                <div class="flex items-start gap-3">
+                    <span class="text-green-400 font-bold text-lg flex-shrink-0">&#10003;</span>
+                    <p class="text-slate-300 text-sm leading-relaxed">Same-week appointments available</p>
+                </div>
+                <div class="flex items-start gap-3">
+                    <span class="text-green-400 font-bold text-lg flex-shrink-0">&#10003;</span>
+                    <p class="text-slate-300 text-sm leading-relaxed">100% satisfaction guarantee — or we make it right</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHAT WE HANDLE -->
+        <section>
+            <h2 class="text-2xl font-bold text-white mb-6">What We Handle</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="flex items-start gap-3 bg-slate-800 rounded-lg p-3 border border-slate-700">
+                    <span class="text-blue-400 font-bold flex-shrink-0">&#10003;</span>
+                    <span class="text-slate-300 text-sm">Washer not spinning, draining, or starting</span>
+                </div>
+                <div class="flex items-start gap-3 bg-slate-800 rounded-lg p-3 border border-slate-700">
+                    <span class="text-blue-400 font-bold flex-shrink-0">&#10003;</span>
+                    <span class="text-slate-300 text-sm">Dryer not heating or taking too long to dry</span>
+                </div>
+                <div class="flex items-start gap-3 bg-slate-800 rounded-lg p-3 border border-slate-700">
+                    <span class="text-blue-400 font-bold flex-shrink-0">&#10003;</span>
+                    <span class="text-slate-300 text-sm">Drum bearing and belt replacement</span>
+                </div>
+                <div class="flex items-start gap-3 bg-slate-800 rounded-lg p-3 border border-slate-700">
+                    <span class="text-blue-400 font-bold flex-shrink-0">&#10003;</span>
+                    <span class="text-slate-300 text-sm">Door latch, lid switch &amp; control board repair</span>
+                </div>
+                <div class="flex items-start gap-3 bg-slate-800 rounded-lg p-3 border border-slate-700">
+                    <span class="text-blue-400 font-bold flex-shrink-0">&#10003;</span>
+                    <span class="text-slate-300 text-sm">Water inlet valve and pump replacement</span>
+                </div>
+                <div class="flex items-start gap-3 bg-slate-800 rounded-lg p-3 border border-slate-700">
+                    <span class="text-blue-400 font-bold flex-shrink-0">&#10003;</span>
+                    <span class="text-slate-300 text-sm">Dryer vent cleaning and fire hazard prevention</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIAL -->
+        <section class="border-l-4 border-blue-500 pl-6 py-2">
+            <blockquote class="text-slate-200 text-lg italic mb-2">
+                "Came the next day, diagnosed in 20 minutes, had the part on the truck. Washer was running again in under an hour." — Michelle R.
+            </blockquote>
+        </section>
+
+                <!-- PHOTO CAROUSEL -->
+        {slides.length > 0 && (
+          <section aria-label="Project photos">
+            <h2 class="text-xl font-semibold text-white mb-6">Our Work</h2>
+            <div id="c11-root" class="relative overflow-hidden rounded-2xl bg-white/5 ring-1 ring-white/10 select-none" tabindex="0" aria-roledescription="carousel">
+              <div id="c11-track" class="flex transition-transform duration-500 ease-in-out will-change-transform" aria-live="polite">
+                {slides.map((s, i) => (
+                  <div class="min-w-full" role="group" aria-roledescription="slide" aria-label={`Photo ${i + 1} of ${slides.length}`} aria-hidden={i !== 0}>
+                    <img src={s.src} alt={s.title || s.filename} class="w-full object-cover" style="max-height: 30rem; object-position: center;" loading="eager" decoding="async" />
+                  </div>
+                ))}
+              </div>
+              <div id="c11-overlay" class="absolute left-0 right-0 bottom-0 px-6 sm:px-8 pt-16 pb-10 bg-gradient-to-t from-black/85 via-black/60 to-transparent text-white pointer-events-none">
+                <h3 id="c11-title" class="text-lg sm:text-2xl font-semibold mb-1"></h3>
+                <p id="c11-caption" class="text-sm sm:text-base opacity-90 leading-snug"></p>
+              </div>
+              {slides.length > 1 && (
+                <>
+                  <button id="c11-prev" aria-label="Previous photo" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-black/75 text-white text-2xl font-bold flex items-center justify-center transition z-10">&lsaquo;</button>
+                  <button id="c11-next" aria-label="Next photo" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-black/75 text-white text-2xl font-bold flex items-center justify-center transition z-10">&rsaquo;</button>
+                  <div id="c11-dots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 flex-wrap justify-center max-w-xs z-10" role="tablist" aria-label="Select photo">
+                    {slides.map((_, i) => (
+                      <button role="tab" data-idx={String(i)} aria-label={`Photo ${i + 1}`} aria-selected={String(i === 0)} class={['dot w-2 h-2 rounded-full transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white', i === 0 ? 'bg-white scale-125' : 'bg-white/40']} />
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+            <p id="c11-counter" class="text-center text-sm opacity-40 mt-3">1 / {slides.length}</p>
+          </section>
+        )}
+
+        <!-- LEAD FORM -->
+        <section id="quote" class="bg-slate-800 rounded-xl p-8 sm:p-10 border border-slate-700">
+            <h2 class="text-2xl font-bold text-white mb-1">Schedule Your Washer or Dryer Repair</h2>
+            <p class="text-slate-400 mb-6">Free visit. No obligation. Same-week scheduling available.</p>
+            <form name="washer-dryerrepair" method="POST" data-netlify="true" class="flex flex-col gap-4">
+                <input type="hidden" name="form-name" value="washer-dryerrepair" />
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <input type="text"  name="name"  placeholder="Your Name"     required
+                           class="bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 text-white placeholder-slate-400 focus:outline-none focus:border-blue-500" />
+                    <input type="tel"   name="phone" placeholder="Phone Number"  required
+                           class="bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 text-white placeholder-slate-400 focus:outline-none focus:border-blue-500" />
+                </div>
+                <input type="email" name="email"   placeholder="Email Address"   required
+                       class="bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 text-white placeholder-slate-400 focus:outline-none focus:border-blue-500" />
+                <input type="text"  name="address" placeholder="Service Address (City + Zip)"
+                       class="bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 text-white placeholder-slate-400 focus:outline-none focus:border-blue-500" />
+                <textarea name="description" placeholder="Describe what needs to be done..." rows="3" required
+                          class="bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 text-white placeholder-slate-400 focus:outline-none focus:border-blue-500 resize-none"></textarea>
+                <select name="best-time"
+                        class="bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-500">
+                    <option value="">Best time to call</option>
+                    <option value="morning">Morning (7am&#8211;12pm)</option>
+                    <option value="afternoon">Afternoon (12pm&#8211;5pm)</option>
+                    <option value="evening">Evening (5pm&#8211;7pm)</option>
+                </select>
+                <button data-cta="form-submit" data-cta-position="below_fold" data-cta-type="form" type="submit"
+                        class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 px-8 rounded-lg text-lg transition self-start">
+                    Schedule My Free Visit &#8594;
+                </button>
+            </form>
+        </section>
+
+        <!-- SECONDARY CTA -->
+        <section class="text-center py-8 border-t border-slate-700">
+            <h2 class="text-xl font-bold text-white mb-3">Don't wait — every day it's costing you. Call now.</h2>
+            <a data-cta="final-call" data-cta-position="below_fold" data-cta-type="call" href="tel:7609721009"
+               class="text-2xl font-bold text-blue-400 hover:text-blue-300 transition">
+                760-972-1009
+            </a>
+            <p class="text-slate-400 mt-1">Available Mon&#8211;Sat, 7am&#8211;7pm</p>
+            <p class="text-slate-500 text-sm mt-6">
+                Serving mountain homes, cabins, and vacation rentals across our mountain communities.
+            </p>
+        </section>
+
+    </div>
+    <script type="application/json" id="c11-data" set:html={captionsJSON}></script>
+</Layout>
+
+<script>
+  function initCarousel(prefix) {
+    const track = document.getElementById(`${prefix}-track`);
+    const root = document.getElementById(`${prefix}-root`);
+    const prevBtn = document.getElementById(`${prefix}-prev`);
+    const nextBtn = document.getElementById(`${prefix}-next`);
+    const counter = document.getElementById(`${prefix}-counter`);
+    const titleEl = document.getElementById(`${prefix}-title`);
+    const captionEl = document.getElementById(`${prefix}-caption`);
+    const dataEl = document.getElementById(`${prefix}-data`);
+    const captions = dataEl ? JSON.parse(dataEl.textContent || '[]') : [];
+    const dots = document.querySelectorAll(`#${prefix}-dots .dot`);
+    const slides = track ? Array.from(track.children) : [];
+    if (!track || slides.length === 0) return;
+    const total = slides.length;
+    let current = 0; let timer;
+    function updateCaption(i) {
+      const c = captions[i] || { title: '', caption: '' };
+      if (titleEl) titleEl.textContent = c.title || '';
+      if (captionEl) captionEl.textContent = c.caption || '';
+    }
+    function goTo(index) {
+      current = ((index % total) + total) % total;
+      track.style.transform = `translateX(-${current * 100}%)`;
+      slides.forEach((s, i) => s.setAttribute('aria-hidden', String(i !== current)));
+      dots.forEach((d, i) => {
+        const active = i === current;
+        d.classList.toggle('bg-white', active);
+        d.classList.toggle('scale-125', active);
+        d.classList.toggle('bg-white/40', !active);
+        d.setAttribute('aria-selected', String(active));
+      });
+      if (counter) counter.textContent = `${current + 1} / ${total}`;
+      updateCaption(current);
+    }
+    updateCaption(0);
+    if (slides.length <= 1) return;
+    function startAuto() { clearInterval(timer); timer = setInterval(() => goTo(current + 1), 5000); }
+    prevBtn?.addEventListener('click', () => { goTo(current - 1); startAuto(); });
+    nextBtn?.addEventListener('click', () => { goTo(current + 1); startAuto(); });
+    dots.forEach((d) => d.addEventListener('click', () => { goTo(Number(d.dataset.idx)); startAuto(); }));
+    root?.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { goTo(current - 1); startAuto(); }
+      if (e.key === 'ArrowRight') { goTo(current + 1); startAuto(); }
+    });
+    root?.addEventListener('mouseenter', () => clearInterval(timer));
+    root?.addEventListener('mouseleave', startAuto);
+    let touchStartX = 0;
+    root?.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    root?.addEventListener('touchend', (e) => {
+      const diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) { goTo(diff > 0 ? current + 1 : current - 1); startAuto(); }
+    }, { passive: true });
+    startAuto();
+  }
+  initCarousel('c11');
+</script>

@@ -1,87 +1,100 @@
 ---
 import Logo from '../components/Logo.astro';
-
-const navItems = [
-  { linkText: 'Home', href: '/' },
-  { linkText: 'Home Owners', href: '/Home Owners' },
-  { linkText: 'Property Managers', href: '/propertymanagers' },
-  {
-    linkText: 'Expertise',
-    href: '/Expertise',
-    children: [
-      { linkText: 'Wall Repair', href: '/Expertise/1' },
-      { linkText: 'Paint Touch-up', href: '/Expertise/2' },
-      { linkText: 'Plumbing', href: '/Expertise/3' },
-      { linkText: 'Electrical', href: '/Expertise/4' },
-      { linkText: 'Door Repair', href: '/Expertise/5' },
-      { linkText: 'Shutter-Blind Repair', href: '/Expertise/6' },
-      { linkText: 'Heating/Cooling Systems', href: '/Expertise/7' },
-      { linkText: 'Exterior Walls-Stucco', href: '/Expertise/8' },
-      { linkText: 'Lock-Access Systems', href: '/Expertise/9' },
-      { linkText: 'Security-monitoring Systems', href: '/Expertise/10' },
-    ],
-  },
-  { linkText: 'Instant Quote', href: '/blobs' },
-];
 ---
 
 <nav class="flex flex-wrap items-center gap-4 pt-6 pb-16 sm:pt-12 sm:pb-24">
   <a href="/" class="shrink-0">
     <Logo />
   </a>
-
   <ul class="flex flex-wrap items-center gap-x-4 gap-y-1">
-    {navItems.map((item) => (
-      <li class:list={[item.children?.length ? 'relative group' : '']}>
-        <a
-          href={item.href}
-          data-cta={`nav-${item.linkText.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
-          data-cta-position="above_fold"
-          data-cta-type="nav"
-          class="inline-block px-1.5 py-1 sm:px-3 sm:py-2 hover:underline focus:underline"
-        >
-          {item.linkText}
-        </a>
 
-        {item.children?.length ? (
-          <>
-            {/*
-              "hover bridge" so the menu doesn't disappear when moving the mouse
-              from the parent link down into the dropdown.
-            */}
-            <div
-              class="
-                absolute left-0 top-full h-3 w-56
-                hidden group-hover:block group-focus-within:block
-              "
-            />
+    <li>
+      <a data-cta="nav-home" data-cta-position="above_fold" data-cta-type="nav" href="/" class="inline-block px-1.5 py-1 sm:px-3 sm:py-2 hover:underline focus:underline">Home</a>
+    </li>
 
-            <div
-              class="
-                absolute left-0 top-full z-50 mt-3 min-w-56
-                rounded-md border border-slate-200 bg-white shadow-lg
-                invisible opacity-0 pointer-events-none
-                transition
-                group-hover:visible group-hover:opacity-100 group-hover:pointer-events-auto
-                group-focus-within:visible group-focus-within:opacity-100 group-focus-within:pointer-events-auto
-              "
-            >
-              <ul class="py-2">
-                {item.children.map((child) => (
-                  <li>
-                    <a
-                      href={child.href}
-                      class="block px-4 py-2 text-slate-900 hover:bg-slate-100 focus:bg-slate-100"
-                    >
-                      {child.linkText}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </>
-        ) : null}
-      </li>
-    ))}
+<li class="relative group" id="homeowner-li">
+      <a data-cta="nav-homeowners" data-cta-position="above_fold" data-cta-type="nav" href="/Home Owners" class="inline-block px-1.5 py-1 sm:px-3 sm:py-2 hover:underline focus:underline">HomeOwners</a>
+      <div class="absolute left-0 top-full h-3 w-56 hidden group-hover:block group-focus-within:block"></div>
+      <div class="absolute left-0 top-full z-50 mt-3 min-w-56 rounded-md border border-slate-700 bg-black shadow-lg invisible opacity-0 pointer-events-none transition group-hover:visible group-hover:opacity-100 group-hover:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100 group-focus-within:pointer-events-auto">
+        <ul class="py-2">
+          <li><a href="/Expertise/101"  class="block px-4 py-2 text-white hover:bg-slate-800 focus:bg-slate-800">101.Flooring</a></li>
+          <li><a href="/Expertise/102"  class="block px-4 py-2 text-white hover:bg-slate-800 focus:bg-slate-800">102.Bathroom</a></li>
+          <li><a href="/Expertise/103"  class="block px-4 py-2 text-white hover:bg-slate-800 focus:bg-slate-800">103.Doors & Windows </a></li>
+          <li><a href="/Expertise/104"  class="block px-4 py-2 text-white hover:bg-slate-800 focus:bg-slate-800">104.Heating & Cooling  </a></li>
+          <li><a href="/Expertise/105"  class="block px-4 py-2 text-white hover:bg-slate-800 focus:bg-slate-800">105.Water Heaters & Treatment</a></li>
+          <li><a href="/Expertise/106"  class="block px-4 py-2 text-white hover:bg-slate-800 focus:bg-slate-800">106.Electrical & Lighting</a></li>
+          <li><a href="/Expertise/107"  class="block px-4 py-2 text-white hover:bg-slate-800 focus:bg-slate-800">107.Storage Solutions</a></li>
+          <li><a href="/Expertise/108"  class="block px-4 py-2 text-white hover:bg-slate-800 focus:bg-slate-800">108.Painting & Patching</a></li>
+          <li><a href="/Expertise/109"  class="block px-4 py-2 text-white hover:bg-slate-800 focus:bg-slate-800">109.Appliances Repair</a></li>
+          <li><a href="/Expertise/110" class="block px-4 py-2 text-white hover:bg-slate-800 focus:bg-slate-800">110.Assembly & Mounting</a></li>
+          <li><a href="/Expertise/111" class="block px-4 py-2 text-white hover:bg-slate-800 focus:bg-slate-800">111.Plumbing</a></li>
+          <li><a href="/Expertise/112" class="block px-4 py-2 text-white hover:bg-slate-800 focus:bg-slate-800">112.Smart Home Repair</a></li>
+          <li><a href="/Expertise/113" class="block px-4 py-2 text-white hover:bg-slate-800 focus:bg-slate-800">113.Exterior Home Repair</a></li>
+          <li><a href="/Expertise/114" class="block px-4 py-2 text-white hover:bg-slate-800 focus:bg-slate-800">114.Kitchen</a></li>
+        </ul>
+      </div>
+    </li>
+
+    <li>
+      <a data-cta="nav-property-managers" data-cta-position="above_fold" data-cta-type="nav" href="/propertymanagers" class="inline-block px-1.5 py-1 sm:px-3 sm:py-2 hover:underline focus:underline">Property Managers</a>
+    </li>
+
+    <li class="relative group" id="expertise-li">
+      <a data-cta="nav-expertise" data-cta-position="above_fold" data-cta-type="nav" href="/Expertise" class="inline-block px-1.5 py-1 sm:px-3 sm:py-2 hover:underline focus:underline">Expertise</a>
+      <div class="absolute left-0 top-full h-3 w-56 hidden group-hover:block group-focus-within:block"></div>
+      <div class="absolute left-0 top-full z-50 mt-3 min-w-56 rounded-md border border-slate-700 bg-black shadow-lg invisible opacity-0 pointer-events-none transition group-hover:visible group-hover:opacity-100 group-hover:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100 group-focus-within:pointer-events-auto">
+        <ul class="py-2">
+          <li><a href="/Expertise/1"  class="block px-4 py-2 text-white hover:bg-slate-800 focus:bg-slate-800">Furniture Repair</a></li>
+          <li><a href="/Expertise/2"  class="block px-4 py-2 text-white hover:bg-slate-800 focus:bg-slate-800">Furniture Custom Build</a></li>
+          <li><a href="/Expertise/3"  class="block px-4 py-2 text-white hover:bg-slate-800 focus:bg-slate-800">Wood/Furniture Refinishing</a></li>
+          <li><a href="/Expertise/4"  class="block px-4 py-2 text-white hover:bg-slate-800 focus:bg-slate-800">Door and Smart Lock Repair</a></li>
+          <li><a href="/Expertise/5"  class="block px-4 py-2 text-white hover:bg-slate-800 focus:bg-slate-800">Window Repair and Replacement</a></li>
+          <li><a href="/Expertise/6"  class="block px-4 py-2 text-white hover:bg-slate-800 focus:bg-slate-800">Screen Installation and Repair</a></li>
+          <li><a href="/Expertise/7"  class="block px-4 py-2 text-white hover:bg-slate-800 focus:bg-slate-800">Power Washing-Deck Staining-Sealing</a></li>
+          <li><a href="/Expertise/8"  class="block px-4 py-2 text-white hover:bg-slate-800 focus:bg-slate-800">Exterior Walls-Stucco Repair</a></li>
+          <li><a href="/Expertise/9"  class="block px-4 py-2 text-white hover:bg-slate-800 focus:bg-slate-800">Interior Art Installation - Packaging</a></li>
+          <li><a href="/Expertise/10" class="block px-4 py-2 text-white hover:bg-slate-800 focus:bg-slate-800">Camera Install-Security Systems Repair</a></li>
+          <li><a href="/Expertise/11" class="block px-4 py-2 text-white hover:bg-slate-800 focus:bg-slate-800">Laundry (Washer and Dryer) Repair</a></li>
+          <li><a href="/Expertise/12" class="block px-4 py-2 text-white hover:bg-slate-800 focus:bg-slate-800">Fridge and Purifier Repair</a></li>
+          <li><a href="/Expertise/13" class="block px-4 py-2 text-white hover:bg-slate-800 focus:bg-slate-800">Kitchen Appliance Repair</a></li>
+          <li><a href="/Expertise/14" class="block px-4 py-2 text-white hover:bg-slate-800 focus:bg-slate-800">HandyMan Services for PMs</a></li>
+        </ul>
+      </div>
+    </li>
+
+    <li>
+      <a data-cta="nav-instant-quote" data-cta-position="above_fold" data-cta-type="nav" href="/blobs" class="inline-block px-1.5 py-1 sm:px-3 sm:py-2 hover:underline focus:underline">Instant Quote</a>
+    </li>
+
   </ul>
 </nav>
+
+<script>
+  // Mobile tap-to-open behavior for both HomeOwners and Expertise dropdowns.
+  ['homeowner-li', 'expertise-li'].forEach(function (id) {
+    const li = document.getElementById(id);
+    if (!li) return;
+    const link = li.querySelector('a');
+    if (!link) return;
+    link.addEventListener('click', function (e) {
+      if (!window.matchMedia('(hover: hover)').matches) {
+        if (!li.classList.contains('open')) {
+          e.preventDefault();
+          li.classList.add('open');
+        }
+      }
+    });
+    document.addEventListener('click', function (e) {
+      if (!li.contains(e.target)) li.classList.remove('open');
+    });
+  });
+</script>
+
+<style>
+  #homeowner-li.open > div:last-child,
+  #expertise-li.open > div:last-child {
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+</style>

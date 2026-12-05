@@ -1,5 +1,14 @@
 ---
+import Diff from '../components/Diff.astro';
 import Layout from '../layouts/Layout.astro';
+
+// HandyMountain's own photos, served from /public.
+const inProcess = '/in-process1.jpg';
+const beforeImage = '/before1.jpg';
+const afterImage = '/after1.jpg';
+const makeSrcSet = (url: string) =>
+  [640, 1280, 2048].map((w) => `/.netlify/images?url=${url}&w=${w} ${w}w`).join(', ');
+const photoSizes = '(max-width: 1024px) 100vw, 1024px';
 
 /* =========================================================
    Landing page for property-manager outreach.
@@ -10,17 +19,18 @@ import Layout from '../layouts/Layout.astro';
 const PHONE_DISPLAY = '760-972-1009';
 const PHONE_TEL = 'tel:7609721009';
 const HOURS = 'Mon–Sat, 7am–7pm';
+const EMAIL = 'bruno@handymountain.com';
 
 const usps = [
   {
     kicker: 'More uptime',
     title: 'Keep every night bookable',
-    body: 'We fix it inside your turnover window, so a broken lock, a dead furnace or a frozen pipe never turns into a blocked calendar or a refund. One visit clears the whole list, not one ticket at a time.',
+    body: 'We fix it inside your turnover window, so a broken lock or a slow drain never turns into a blocked calendar or a refund. One visit clears the whole list, not one ticket at a time.',
   },
   {
     kicker: 'Better ratings',
     title: 'Protect your 5 stars',
-    body: 'Guests notice the scuffed wall, the cold bedroom and the smart lock that will not open. We catch and fix the small things before check-in, so reviews talk about the stay, not the repairs.',
+    body: 'Guests notice the scuffed wall, the wobbly chair and the smart lock that will not open. We catch and fix the small things before check-in, so reviews talk about the stay, not the repairs.',
   },
   {
     kicker: 'More efficient management',
@@ -34,7 +44,7 @@ const timeline = [
   { time: '10:15 AM', source: 'Hostaway', task: 'Touch up paint in every room.' },
   { time: '11:00 AM', source: 'Hostaway', task: 'Check that every shower and sink drains properly.' },
   { time: '11:45 AM', source: 'Hostaway', task: 'Check the furnace, filters and heat tape before the next cold snap.' },
-  { time: '12:30 PM', source: 'Breezeway', task: 'Re-hang the ski closet door with loose hinges.' },
+  { time: '12:30 PM', source: 'Breezeway', task: 'Re-hang the supply closet door with loose hinges.' },
   { time: '1:15 PM', source: 'Breezeway', task: 'Get the Ring security system back online.' },
   { time: '3:00 PM', source: 'Ready', task: 'Every task closed out with photos. Ready to greet guests.' },
 ];
@@ -42,17 +52,15 @@ const timeline = [
 const tools = ['Hostaway', 'Breezeway', 'Slack', 'Asana', 'Your calendar'];
 
 const services = [
-  { label: 'Turnover punch lists & touch-up painting', href: '/Expertise/2' },
-  { label: 'Wall repair after guest damage', href: '/Expertise/1' },
-  { label: 'Smart locks, doors & keyless entry', href: '/Expertise/9' },
-  { label: 'Door repair & sticking doors', href: '/Expertise/5' },
+  { label: 'Turnover punch lists & touch-up painting', href: '/Expertise/108' },
+  { label: 'Smart locks, doors & keyless entry', href: '/Expertise/4' },
   { label: 'Cameras & security systems', href: '/Expertise/10' },
-  { label: 'Heating & cooling: furnaces, filters, freeze checks', href: '/Expertise/7' },
-  { label: 'Plumbing: drains, faucets, frozen-pipe prevention', href: '/Expertise/3' },
-  { label: 'Electrical: fixtures, outlets, heat tape', href: '/Expertise/4' },
-  { label: 'Shutters & blinds', href: '/Expertise/6' },
-  { label: 'Exterior walls & stucco', href: '/Expertise/8' },
-]
+  { label: 'Washer, dryer & fridge repair', href: '/Expertise/11' },
+  { label: 'Plumbing: drains, faucets, toilets', href: '/Expertise/111' },
+  { label: 'Furniture repair & refinishing', href: '/Expertise/1' },
+  { label: 'Decks, power washing & exterior', href: '/Expertise/7' },
+  { label: 'TV mounting, art & assembly', href: '/Expertise/110' },
+];
 
 const steps = [
   { n: '1', title: 'Call us', body: 'Tell us about your portfolio and what keeps breaking. Ten minutes is enough.' },
@@ -64,7 +72,7 @@ const callBtn =
   'inline-flex items-center justify-center gap-2 rounded-lg bg-primary text-primary-content font-bold no-underline transition hover:bg-primary/85';
 ---
 
-<Layout title="Handyman for Mountain Short-Term Rental & Property Managers | HandyMountain">
+<Layout title="Handyman for Short-Term Rental & Property Managers | HandyMountain">
   <div class="flex flex-col gap-16 pb-24 sm:gap-24 sm:pb-0">
 
     <!-- HERO -->
@@ -89,7 +97,7 @@ const callBtn =
       >
         &#128222; Call {PHONE_DISPLAY}
       </a>
-      <p class="mt-4 text-sm text-slate-400">{HOURS} · Mountain rentals &amp; cabins</p>
+      <p class="mt-4 text-sm text-slate-400">{HOURS} · Mountain homes &amp; cabins</p>
     </section>
 
     <!-- THREE USPs -->
@@ -128,10 +136,24 @@ const callBtn =
       </ol>
     </section>
 
+    <!-- BEFORE / AFTER -->
+    <section aria-labelledby="results">
+      <h2 id="results" class="mb-2">Before and after: slide to compare</h2>
+      <p class="mb-8 text-slate-300">Checkout on the left. Ready for the next guest on the right.</p>
+      <Diff class="border-2 border-white rounded-lg aspect-3/2">
+        <Fragment slot="item-1">
+          <div><img srcset={makeSrcSet(beforeImage)} sizes={photoSizes} alt="Before the turnover repair" /></div>
+        </Fragment>
+        <Fragment slot="item-2">
+          <div><img srcset={makeSrcSet(afterImage)} sizes={photoSizes} alt="After the turnover repair" /></div>
+        </Fragment>
+      </Diff>
+    </section>
+
     <!-- MID CTA -->
     <section class="flex flex-col items-center gap-6 p-8 text-center border rounded-xl sm:flex-row sm:text-left sm:justify-between bg-primary/10 border-primary/40">
       <div>
-        <h2 class="mb-1 text-xl sm:text-2xl">Have a cabin that keeps losing nights?</h2>
+        <h2 class="mb-1 text-xl sm:text-2xl">Have a property that keeps losing nights?</h2>
         <p class="text-slate-300">Call and tell us about it. We will tell you how we would fix it.</p>
       </div>
       <a
@@ -159,20 +181,32 @@ const callBtn =
       </ul>
     </section>
 
-    <!-- SERVICES -->
-    <section aria-labelledby="handle">
-      <h2 id="handle" class="mb-3">What we handle</h2>
-      <p class="mb-6 text-slate-300">
-        Mountain homes take a beating from snow, freeze-thaw and heavy guest traffic. We keep the list short.
-      </p>
-      <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {services.map((s) => (
-          <li class="flex items-start gap-3">
-            <span class="font-bold text-green-400 shrink-0">&#10003;</span>
-            <a href={s.href} class="no-underline text-slate-200 hover:text-white hover:underline">{s.label}</a>
-          </li>
-        ))}
-      </ul>
+    <!-- SERVICES + PHOTO -->
+    <section aria-labelledby="handle" class="grid items-start grid-cols-1 gap-10 md:grid-cols-2">
+      <div>
+        <h2 id="handle" class="mb-6">What we handle</h2>
+        <ul class="flex flex-col gap-3">
+          {services.map((s) => (
+            <li class="flex items-start gap-3">
+              <span class="font-bold text-green-400 shrink-0">&#10003;</span>
+              <a href={s.href} class="no-underline text-slate-200 hover:text-white hover:underline">{s.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <figure>
+        <img
+          src={inProcess}
+          srcset={makeSrcSet(inProcess)}
+          sizes="(max-width: 768px) 100vw, 480px"
+          alt="Wood refinishing in progress at a rental property"
+          loading="lazy"
+          class="w-full border-2 rounded-lg border-white/80"
+        />
+        <figcaption class="mt-2 text-sm italic text-slate-400">
+          In progress: sanded from 80 to 280 grit, then sealed with a durable clear coat built for guest traffic.
+        </figcaption>
+      </figure>
     </section>
 
     <!-- HOW IT STARTS -->
@@ -204,7 +238,10 @@ const callBtn =
       >
         &#128222; Call {PHONE_DISPLAY}
       </a>
-      <p class="mt-4 text-sm text-slate-400">{HOURS}</p>
+      <p class="mt-4 text-sm text-slate-400">
+        {HOURS} · or email
+        <a data-cta="pm-final-email" data-cta-position="below_fold" data-cta-type="email" href={`mailto:${EMAIL}`} class="text-primary">{EMAIL}</a>
+      </p>
     </section>
   </div>
 

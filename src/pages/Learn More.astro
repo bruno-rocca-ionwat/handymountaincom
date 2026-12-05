@@ -1,114 +1,291 @@
 ---
-import { Image } from 'astro:assets';
-import corgi from '../assets/corgi.jpg';
 import Diff from '../components/Diff.astro';
-import Markdown from '../components/Markdown.astro';
 import Layout from '../layouts/Layout.astro';
 
-const sampleImage = '/images/corgi.jpg';
+/* =========================================================
+   "Learn More" — why HandyMountain, for mountain homes, cabins
+   and vacation rentals. Every call/email button carries data-cta
+   attributes so PostHog reports views and clicks (Analytics.astro).
+   Edit the phone number, hours and email here only.
+   ========================================================= */
+const PHONE_DISPLAY = '760-972-1009';
+const PHONE_TEL = 'tel:7609721009';
+const HOURS = 'Mon–Sat, 7am–7pm';
+const EMAIL = 'bruno@handymountain.com';
 
-const forceWebP = process.env.NODE_ENV = "development";
-const sampleImageSrcSet = [640, 1280, 2048]
-    .map((size) => {
-        return `/.netlify/images?url=${sampleImage}&w=${size}${forceWebP ? '&fm=webp' : ''} ${size}w`;
-    })
-    .join(', ');
-const sizes = '(max-width: 1024px) 100vw, 1024px';
+// HandyMountain's own photos, served from /public.
+const inProcess = '/in-process1.jpg';
+const beforeImage = '/before1.jpg';
+const afterImage = '/after1.jpg';
+const makeSrcSet = (url: string) =>
+  [640, 1280, 2048].map((w) => `/.netlify/images?url=${url}&w=${w} ${w}w`).join(', ');
+const photoSizes = '(max-width: 1024px) 100vw, 1024px';
 
-const astroImageSnippet = `
-## We specialize in helping Property Managers and Home Owners keep their AirBnB and Short Term Rentals running like clockwork. 
+const usps = [
+  {
+    icon: '&#10052;',
+    kicker: 'Winter-ready',
+    title: 'Built for snow, ice and freeze-thaw',
+    body: 'Mountain winters warp door frames, crack stucco and split unprotected wood. We seal, weatherstrip, reglaze and repair before the cold turns a small gap into a big repair.',
+  },
+  {
+    icon: '&#9728;',
+    kicker: 'Weather-worn',
+    title: 'Repairs that stand up to sun, wind and altitude',
+    body: 'Strong sun and big temperature swings fade decks, dry out wood and open cracks in exterior walls. We power wash, stain, seal and patch with materials chosen to last up here.',
+  },
+  {
+    icon: '&#128273;',
+    kicker: 'Remote owners',
+    title: 'You don\'t have to be there',
+    body: 'Own a cabin you only see a few weekends a year? We let ourselves in with your smart lock, do the work, and send photos when it\'s done. Cameras and smart locks are part of what we install, too.',
+  },
+  {
+    icon: '&#11088;',
+    kicker: 'Vacation rentals',
+    title: 'Protect your bookings and your 5 stars',
+    body: 'We work inside your turnover window, so a broken lock or a slow drain never becomes a blocked night or a bad review. One visit clears the whole list.',
+  },
+  {
+    icon: '&#128736;',
+    kicker: 'One call',
+    title: 'One team instead of five contractors',
+    body: 'Doors and windows, heating, plumbing, electrical, appliances, decks, furniture and more. One call, one relationship, one invoice, which matters when every trip up the mountain counts.',
+  },
+  {
+    icon: '&#9989;',
+    kicker: 'Done right',
+    title: 'Fixed right the first time',
+    body: 'Clear pricing before we start, a clean job site when we leave, and photos of the finished work. Ask about our seasonal programs: the more you use us, the lower your price.',
+  },
+];
 
-As dedicated professionals, we take care of many issues on each property when we visit, reduce the cost of maintenance and dedicate our team to improving client satisfaction. Our response time is critical as the time between check-out and check-in on back to back stays is what keep our clients always having the best reviews. 
+const seasons = [
+  {
+    name: 'Fall',
+    tasks: ['Seal and stain decks before the snow', 'Weatherstrip doors and reseal drafty windows', 'Furnace and thermostat check-up', 'Gutters, trim and exterior wall repairs'],
+  },
+  {
+    name: 'Winter',
+    tasks: ['Heating repairs and replacements', 'Doors that stick, warp or won\'t latch', 'Smart lock and camera fixes for empty cabins', 'Plumbing leaks, drains and water heaters'],
+  },
+  {
+    name: 'Spring',
+    tasks: ['Power washing after the thaw', 'Stucco and exterior crack repair', 'Screen installation and repair', 'Deck boards, railings and stairs'],
+  },
+  {
+    name: 'Summer',
+    tasks: ['Turnover punch lists between guests', 'Furniture repair and refinishing', 'TV mounting, art and assembly', 'Appliance and laundry repair'],
+  },
+];
 
-~~~jsx
+const services = [
+  { label: 'Doors, smart locks & keyless entry', href: '/Expertise/4' },
+  { label: 'Window repair & replacement', href: '/Expertise/5' },
+  { label: 'Heating & cooling', href: '/Expertise/104' },
+  { label: 'Plumbing: leaks, drains & water lines', href: '/Expertise/111' },
+  { label: 'Water heaters & water treatment', href: '/Expertise/105' },
+  { label: 'Electrical & lighting', href: '/Expertise/106' },
+  { label: 'Power washing, deck staining & sealing', href: '/Expertise/7' },
+  { label: 'Exterior walls & stucco repair', href: '/Expertise/8' },
+  { label: 'Exterior home repair', href: '/Expertise/113' },
+  { label: 'Cameras & security systems', href: '/Expertise/10' },
+  { label: 'Furniture repair & refinishing', href: '/Expertise/1' },
+  { label: 'Painting & patching', href: '/Expertise/108' },
+  { label: 'Appliance, washer & dryer repair', href: '/Expertise/11' },
+  { label: 'Flooring, bathrooms & kitchens', href: '/Expertise/101' },
+];
+
+const steps = [
+  { n: '1', title: 'Call us', body: 'Tell us about your home or rental and what needs fixing. Ten minutes is enough.' },
+  { n: '2', title: 'We come up', body: 'We fix what you asked for and flag anything else we find, with photos.' },
+  { n: '3', title: 'Stay covered', body: 'Join a seasonal program and we keep your place ready all year.' },
+];
+
+const callBtn =
+  'inline-flex items-center justify-center gap-2 rounded-lg bg-primary text-primary-content font-bold no-underline transition hover:bg-primary/85';
 ---
-import { Image } from 'astro:assets';
-import corgi from '../assets/corgi.jpg';
----
-// Later in your markup...
-<Image src={corgi} alt="Corgi" /* ... additional props */ />
-~~~
-`;
 
-const originalVsCdnSnippet = `
-## Before vs. After images: Behold the difference?
+<Layout title="Why HandyMountain | Handyman Repairs for Mountain Homes, Cabins & Rentals">
+  <div class="flex flex-col gap-16 pb-24 sm:gap-24 sm:pb-0">
 
+    <!-- HERO -->
+    <section class="text-center">
+      <p class="mb-4 text-sm font-semibold tracking-widest uppercase text-primary">
+        Mountain homes, cabins &amp; vacation rentals
+      </p>
+      <h1 class="max-w-3xl mx-auto mb-6">
+        Handyman repairs built for life in the mountains.
+      </h1>
+      <p class="max-w-2xl mx-auto mb-10 text-lg text-slate-300 sm:text-xl">
+        Snow, ice, sun and long drives are hard on a home. HandyMountain keeps yours sealed, safe and ready,
+        whether you live there full time or visit a few weekends a year.
+      </p>
+      <div class="flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <a
+          data-cta="learnmore-hero-call"
+          data-cta-position="above_fold"
+          data-cta-type="call"
+          href={PHONE_TEL}
+          class={`${callBtn} px-8 py-5 text-xl sm:text-2xl shadow-lg shadow-black/30`}
+        >
+          &#128222; Call {PHONE_DISPLAY}
+        </a>
+        <a
+          data-cta="learnmore-hero-pm"
+          data-cta-position="above_fold"
+          data-cta-type="link"
+          href="/propertymanagers"
+          class="inline-block px-6 py-4 font-semibold border rounded-lg border-slate-500 hover:bg-slate-800"
+        >
+          Managing rentals? See how we help
+        </a>
+      </div>
+      <p class="mt-4 text-sm text-slate-400">{HOURS} · Serving our mountain communities</p>
+    </section>
 
-~~~jsx
-// <== On the left, the BEFORE image
-<img src="/images/corgi.jpg" alt="Corgi" />
+    <!-- USPs -->
+    <section aria-labelledby="why">
+      <h2 id="why" class="mb-8 text-center">Why mountain owners call HandyMountain</h2>
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {usps.map((u) => (
+          <div class="flex flex-col p-6 border rounded-xl bg-slate-900/60 border-slate-700">
+            <p class="mb-3 text-3xl" aria-hidden="true" set:html={u.icon} />
+            <p class="mb-2 text-sm font-semibold tracking-wider uppercase text-primary">{u.kicker}</p>
+            <h3 class="mb-3 text-xl font-bold">{u.title}</h3>
+            <p class="text-sm leading-relaxed text-slate-300">{u.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
 
-// ==> On the right, The AFTER IMAGE
-<img 
-  srcSet="${sampleImageSrcSet}"
-  sizes="${sizes}" 
-  alt="Corgi" 
-/>
-~~~
-`;
+    <!-- BEFORE / AFTER -->
+    <section aria-labelledby="results">
+      <h2 id="results" class="mb-2">Before and after: slide to compare</h2>
+      <p class="mb-8 text-slate-300">The kind of difference one visit makes.</p>
+      <Diff class="border-2 border-white rounded-lg aspect-3/2">
+        <Fragment slot="item-1">
+          <div><img srcset={makeSrcSet(beforeImage)} sizes={photoSizes} alt="Before the repair" /></div>
+        </Fragment>
+        <Fragment slot="item-2">
+          <div><img srcset={makeSrcSet(afterImage)} sizes={photoSizes} alt="After the repair" /></div>
+        </Fragment>
+      </Diff>
+    </section>
 
-const devModeWarning = `
-In local development, optimization is performed locally without automatic format
-detection, so format is set to WebP.
-`;
----
+    <!-- SEASONS -->
+    <section aria-labelledby="seasons">
+      <h2 id="seasons" class="mb-2 text-center">A mountain home needs something every season</h2>
+      <p class="max-w-2xl mx-auto mb-8 text-center text-slate-300">
+        Our seasonal programs put these on the calendar for you, so problems get fixed before they get expensive.
+      </p>
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {seasons.map((s) => (
+          <div class="p-6 border rounded-xl bg-slate-900/60 border-slate-700">
+            <h3 class="mb-4 text-lg font-bold text-primary">{s.name}</h3>
+            <ul class="flex flex-col gap-2">
+              {s.tasks.map((t) => (
+                <li class="flex items-start gap-2 text-sm text-slate-300">
+                  <span class="font-bold text-green-400 shrink-0">&#10003;</span>{t}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
 
-<Layout title="Image CDN">
-    <div class="flex flex-col gap-12 sm:gap-16">
-        <section>
-            <h1>How We Work</h1>
-        </section>
-        <section>
-            <Markdown content={astroImageSnippet} class="mb-8" />
-            <figure>
-                <Image src={corgi} alt="Corgi" class="border-2 border-white rounded-lg" />
-   
-            </figure>
-        </section>
-        <section>
-            <Markdown content={originalVsCdnSnippet} class="mb-8" />
-            <Diff class="border-2 border-white rounded-lg image-diff aspect-3/2">
-                <Fragment slot="item-1">
-                    <div>
-                        <div class="relative">
-                            <span class="hidden absolute py-1.5 px-2.5 text-sm rounded-md bg-gray-900/70 top-2.5 left-2.5"></span>
-                            <img src={sampleImage} alt="Corgi" />
-                        </div>
-                    </div>
-                </Fragment>
-                <Fragment slot="item-2">
-                    <div>
-                        <div class="relative">
-                            <span class="hidden absolute py-1.5 px-2.5 text-sm rounded-md bg-gray-900/70 top-2.5 right-2.5"></span>
+    <!-- MID CTA -->
+    <section class="flex flex-col items-center gap-6 p-8 text-center border rounded-xl sm:flex-row sm:text-left sm:justify-between bg-primary/10 border-primary/40">
+      <div>
+        <h2 class="mb-1 text-xl sm:text-2xl">Something broke at the cabin?</h2>
+        <p class="text-slate-300">Call and tell us about it. We will tell you how we would fix it.</p>
+      </div>
+      <a
+        data-cta="learnmore-mid-call"
+        data-cta-position="below_fold"
+        data-cta-type="call"
+        href={PHONE_TEL}
+        class={`${callBtn} px-6 py-4 text-lg shrink-0`}
+      >
+        &#128222; {PHONE_DISPLAY}
+      </a>
+    </section>
 
-                            <img srcset={sampleImageSrcSet} alt="Corgi" />
-                        </div>
-                    </div>
-                </Fragment>
-            </Diff>
-        </section>
-    </div>
+    <!-- SERVICES + PHOTO -->
+    <section aria-labelledby="handle" class="grid items-start grid-cols-1 gap-10 md:grid-cols-2">
+      <div>
+        <h2 id="handle" class="mb-6">What we handle</h2>
+        <ul class="grid grid-cols-1 gap-3">
+          {services.map((s) => (
+            <li class="flex items-start gap-3">
+              <span class="font-bold text-green-400 shrink-0">&#10003;</span>
+              <a href={s.href} class="no-underline text-slate-200 hover:text-white hover:underline">{s.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <figure>
+        <img
+          src={inProcess}
+          srcset={makeSrcSet(inProcess)}
+          sizes="(max-width: 768px) 100vw, 480px"
+          alt="Wood refinishing in progress"
+          loading="lazy"
+          class="w-full border-2 rounded-lg border-white/80"
+        />
+        <figcaption class="mt-2 text-sm italic text-slate-400">
+          In progress: sanded from 80 to 280 grit, then sealed with a durable clear coat.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section aria-labelledby="start">
+      <h2 id="start" class="mb-8 text-center">How it works</h2>
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
+        {steps.map((s) => (
+          <div class="p-6 text-center border rounded-xl bg-slate-900/60 border-slate-700">
+            <p class="flex items-center justify-center w-10 h-10 mx-auto mb-3 text-lg font-bold rounded-full bg-primary text-primary-content">{s.n}</p>
+            <h3 class="mb-2 text-lg font-bold">{s.title}</h3>
+            <p class="text-sm text-slate-300">{s.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="px-6 py-12 text-center border rounded-xl bg-slate-900/70 border-slate-700">
+      <h2 class="mb-3">Let's keep your mountain home ready</h2>
+      <p class="max-w-xl mx-auto mb-8 text-slate-300">
+        One repair or a full seasonal program, for a home, a cabin or a whole rental portfolio.
+      </p>
+      <a
+        data-cta="learnmore-final-call"
+        data-cta-position="below_fold"
+        data-cta-type="call"
+        href={PHONE_TEL}
+        class={`${callBtn} px-8 py-5 text-xl sm:text-2xl`}
+      >
+        &#128222; Call {PHONE_DISPLAY}
+      </a>
+      <p class="mt-4 text-sm text-slate-400">
+        {HOURS} · or email
+        <a data-cta="learnmore-final-email" data-cta-position="below_fold" data-cta-type="email" href={`mailto:${EMAIL}`} class="text-primary">{EMAIL}</a>
+      </p>
+    </section>
+  </div>
+
+  <!-- STICKY CALL BAR (phones only) -->
+  <div class="fixed inset-x-0 bottom-0 z-40 p-3 border-t sm:hidden bg-gray-950/95 border-slate-700 backdrop-blur">
+    <a
+      data-cta="learnmore-sticky-call"
+      data-cta-position="above_fold"
+      data-cta-type="call"
+      href={PHONE_TEL}
+      class={`${callBtn} w-full px-4 py-4 text-lg`}
+    >
+      &#128222; Call {PHONE_DISPLAY}
+    </a>
+  </div>
 </Layout>
-
-<script>
-    const images = document.querySelectorAll<HTMLImageElement>('.image-diff img');
-
-    images.forEach((image) => {
-        if (image.complete) {
-            showImageSize(image);
-        } else {
-            image.addEventListener('load', () => {
-                showImageSize(image);
-            });
-        }
-    });
-
-    function showImageSize(image: HTMLImageElement) {
-        const imageEntry = window?.performance?.getEntriesByName(image.currentSrc)?.[0] as PerformanceResourceTiming;
-        if (imageEntry && imageEntry.encodedBodySize) {
-            const imageOverlay = image.previousElementSibling;
-            imageOverlay.classList.remove('hidden');
-            imageOverlay.textContent = `Size: ${Math.ceil(imageEntry.encodedBodySize / 1024)}KB`;
-        }
-    }
-</script>
