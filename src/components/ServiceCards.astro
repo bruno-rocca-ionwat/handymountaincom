@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+/* Grid of summary cards, one per service page. The thumbnail is the first
+   photo (by filename) in src/assets/expertise files/{n}/, if that folder has one. */
+interface Item { n: number; label: string; title: string; summary: string }
+interface Props { items: Item[]; ctaPrefix: string }
+const { items, ctaPrefix } = Astro.props;
+
+const photos = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/expertise files/*/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
+  { eager: true }
+);
+const firstPhoto = (n: number) => {
+  const key = Object.keys(photos)
+    .filter((p) => p.includes(`/expertise files/${n}/`))
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }))[0];
+  return key ? photos[key].default : undefined;
+};
+---
+
+<ul class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+  {items.map((it) => {
+    const photo = firstPhoto(it.n);
+    return (
+      <li>
+        <a
+          href={`/Expertise/${it.n}`}
+          data-cta={`${ctaPrefix}-card-${it.n}`}
+          data-cta-position="below_fold"
+          data-cta-type="link"
+          class="flex flex-col h-full overflow-hidden no-underline transition border group rounded-xl bg-slate-900/60 border-slate-700 hover:border-primary hover:bg-slate-900"
+        >
+          {photo ? (
+            <Image src={photo} alt={it.label} widths={[400, 800]} sizes="(max-width: 640px) 100vw, 400px" class="object-cover w-full h-44" />
+          ) : (
+            <div class="flex items-center justify-center w-full h-44 bg-gradient-to-br from-slate-800 to-slate-900" aria-hidden="true">
+              <span class="text-5xl">&#9968;</span>
+            </div>
+          )}
+          <div class="flex flex-col flex-1 p-5">
+            <p class="mb-1 text-xs font-semibold tracking-wider uppercase text-primary">{it.label}</p>
+            <h3 class="mb-2 text-lg font-bold text-white">{it.title}</h3>
+            <p class="flex-1 mb-4 text-sm leading-relaxed text-slate-300">{it.summary}</p>
+            <span class="text-sm font-semibold text-primary group-hover:underline">Learn more &rarr;</span>
+          </div>
+        </a>
+      </li>
+    );
+  })}
+</ul>

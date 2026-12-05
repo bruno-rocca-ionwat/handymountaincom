@@ -1,190 +1,161 @@
 ---
-import { Image } from 'astro:assets';
-import corgi from '../assets/corgi.jpg';
-import Diff from '../components/Diff.astro';
-import Markdown from '../components/Markdown.astro';
 import Layout from '../layouts/Layout.astro';
+import ServiceCards from '../components/ServiceCards.astro';
 
-const sampleImage = '/images/corgi.jpg';
+/* Summary of every page in the Our expertise dropdown. Edit the cards here;
+   each links to /Expertise/{n}. */
+const PHONE_DISPLAY = '760-972-1009';
+const PHONE_TEL = 'tel:7609721009';
+const HOURS = 'Mon–Sat, 7am–7pm';
 
-const forceWebP = process.env.NODE_ENV = "development";
-const sampleImageSrcSet = [640, 1280, 2048]
-    .map((size) => {
-        return `/.netlify/images?url=${sampleImage}&w=${size}${forceWebP ? '&fm=webp' : ''} ${size}w`;
-    })
-    .join(', ');
-const sizes = '(max-width: 1024px) 100vw, 1024px';
+const items = [
+  {
+    "n": 1,
+    "label": "Furniture Repair",
+    "title": "Your Furniture Deserves a Second Chance",
+    "summary": "Expert furniture repair across our mountain communities — faster and more affordable than buying new."
+  },
+  {
+    "n": 2,
+    "label": "Furniture Custom Build",
+    "title": "Furniture Built Exactly for Your Space",
+    "summary": "Custom built-ins, shelving, and storage solutions across our mountain communities — designed to fit, built to last."
+  },
+  {
+    "n": 3,
+    "label": "Wood/Furniture Refinishing",
+    "title": "Same Furniture. Brand New Look.",
+    "summary": "Professional wood and furniture refinishing across our mountain communities — strip, stain, seal, and restore."
+  },
+  {
+    "n": 4,
+    "label": "Door and Smart Lock Repair",
+    "title": "Doors That Open Smoothly. Locks You Can Trust.",
+    "summary": "Door repair and smart lock installation across our mountain communities — from stuck frames to keyless entry setup."
+  },
+  {
+    "n": 5,
+    "label": "Window Repair and Replacement",
+    "title": "Stop Losing Heat Through Broken Windows",
+    "summary": "Window repair and glass replacement across our mountain communities — clear views, tight seals, lower energy bills."
+  },
+  {
+    "n": 6,
+    "label": "Screen Installation and Repair",
+    "title": "Keep the Breeze. Keep the Bugs Out.",
+    "summary": "Screen installation and repair across our mountain communities — windows, patio doors, and screened porches."
+  },
+  {
+    "n": 7,
+    "label": "Power Washing-Deck Staining-Sealing",
+    "title": "One Day of Work. Years of Protection.",
+    "summary": "Power washing, deck staining, and sealing across our mountain communities — restore, protect, and impress."
+  },
+  {
+    "n": 8,
+    "label": "Exterior Walls-Stucco Repair",
+    "title": "Catch Stucco Cracks Before They Become Water Damage",
+    "summary": "Exterior wall and stucco repair across our mountain communities — seal cracks, restore surfaces, protect your investment."
+  },
+  {
+    "n": 9,
+    "label": "Interior Art Installation - Packaging",
+    "title": "Gallery-Perfect. Zero Crooked Frames.",
+    "summary": "Professional art installation, TV mounting, and interior hanging across our mountain communities — done right the first time."
+  },
+  {
+    "n": 10,
+    "label": "Camera Install-Security Systems Repair",
+    "title": "See Your Property — Live, From Anywhere",
+    "summary": "Security camera installation and monitoring setup across our mountain communities — protecting homes and rentals."
+  },
+  {
+    "n": 11,
+    "label": "Laundry (Washer and Dryer) Repair",
+    "title": "Back to Clean Clothes — Without the Laundromat",
+    "summary": "Same-week washer and dryer repair across our mountain communities — most repairs completed in a single visit."
+  },
+  {
+    "n": 12,
+    "label": "Fridge and Purifier Repair",
+    "title": "Don't Lose $300 in Groceries. Fix It Fast.",
+    "summary": "Refrigerator and water purifier repair across our mountain communities — emergency service available, same week."
+  },
+  {
+    "n": 13,
+    "label": "Kitchen Appliance Repair",
+    "title": "Get Your Kitchen Working Again",
+    "summary": "Stove, oven, and kitchen appliance repair across our mountain communities — same-week service, most repairs in one visit."
+  },
+  {
+    "n": 14,
+    "label": "HandyMan Services for PMs",
+    "title": "One Number for Every Repair Across Your Portfolio",
+    "summary": "Dedicated handyman services for property managers across our mountain communities — fast response, transparent pricing, reliable results."
+  }
+];
 
-const astroImageSnippet = `
-## We pride ourselves in our abilities
-
-~~~jsx
----
-Brand { Amana } from 'microwaves';
-product microwave from 'appliances kitchen';
----
-Brand { Amana } from 'microwaves';
-product microwave from 'appliances kitchen';
----
-Brand { Amana } from 'microwaves';
-product microwave from 'appliances kitchen';
----
-Brand { Amana } from 'microwaves';
-product microwave from 'appliances kitchen';
----
-Brand { Amana } from 'microwaves';
-product microwave from 'appliances kitchen';
----
-Brand { Amana } from 'microwaves';
-product microwave from 'appliances kitchen';
----
-Brand { Amana } from 'microwaves';
-product microwave from 'appliances kitchen';
----
-Brand { Amana } from 'microwaves';
-product microwave from 'appliances kitchen';
----
-Brand { Amana } from 'microwaves';
-product microwave from 'appliances kitchen';
----
-Brand { Amana } from 'microwaves';
-product microwave from 'appliances kitchen';
----
-Brand { Amana } from 'microwaves';
-product microwave from 'appliances kitchen';
----
-Brand { Amana } from 'microwaves';
-product microwave from 'appliances kitchen';
----
-Brand { Amana } from 'microwaves';
-product microwave from 'appliances kitchen';
----
-Brand { Amana } from 'microwaves';
-product microwave from 'appliances kitchen';
----
-Brand { Amana } from 'microwaves';
-product microwave from 'appliances kitchen';
----
-Brand { Amana } from 'microwaves';
-product microwave from 'appliances kitchen';
----
-Brand { Amana } from 'microwaves';
-product microwave from 'appliances kitchen';
----
-Brand { Amana } from 'microwaves';
-product microwave from 'appliances kitchen';
----
-Brand { Amana } from 'microwaves';
-product microwave from 'appliances kitchen';
----
-Brand { Amana } from 'microwaves';
-product microwave from 'appliances kitchen';
----
-Brand { Amana } from 'microwaves';
-product microwave from 'appliances kitchen';
----
-Brand { Amana } from 'microwaves';
-product microwave from 'appliances kitchen';
----
-Brand { Amana } from 'microwaves';
-product microwave from 'appliances kitchen';
----
-Brand { Amana } from 'microwaves';
-product microwave from 'appliances kitchen';
----
-Brand { Amana } from 'microwaves';
-product microwave from 'appliances kitchen';
----
-
-// Later in your markup...
-<Image src={corgi} alt="Corgi" /* ... additional props */ />
-~~~
-`;
-
-const originalVsCdnSnippet = `
-## Original vs. optimized image: can you tell the difference?
-
-In the code below, a regular \`<img>\` tag is used in both cases for a framework-agnostic example. 
-Note that aside from Astro's \`Image\` or rolling your own \`<img>\` tags, you can also use the excellent [unpic-img](https://unpic.pics/) package.
-
-~~~jsx
-// <== On the left, the original image
-<img src="/images/corgi.jpg" alt="Corgi" />
-
-// ==> On the right, explicitly using Netlify Image CDN endpoint for a responsive image
-<img 
-  srcSet="${sampleImageSrcSet}"
-  sizes="${sizes}" 
-  alt="Corgi" 
-/>
-~~~
-`;
-
-const devModeWarning = `
-In local development, optimization is performed locally without automatic format
-detection, so format is set to WebP.
-`;
+const callBtn =
+  'inline-flex items-center justify-center gap-2 rounded-lg bg-primary text-primary-content font-bold no-underline transition hover:bg-primary/85';
 ---
 
-<Layout title="Expertise">
-    <div class="flex flex-col gap-12 sm:gap-16">
-        <section>
-            <h1>Got Skills</h1>
-        </section>
-        <section>
-            <Markdown content={astroImageSnippet} class="mb-8" />
-            <figure>
-                <Image src={corgi} alt="Corgi" class="border-2 border-white rounded-lg" />
-                <figcaption class="mt-2 text-sm italic">
-                    Credit: photo by <a href="https://unsplash.com/@alvannee">Alvan Nee</a> on
-                    <a href="https://unsplash.com/photos/long-coated-white-and-brown-dog-lvFlpqEvuRM"> Unsplash </a>
-                </figcaption>
-            </figure>
-        </section>
-        <section>
-            <Markdown content={originalVsCdnSnippet} class="mb-8" />
-            <Diff class="border-2 border-white rounded-lg image-diff aspect-3/2">
-                <Fragment slot="item-1">
-                    <div>
-                        <div class="relative">
-                            <span class="hidden absolute py-1.5 px-2.5 text-sm rounded-md bg-gray-900/70 top-2.5 left-2.5"></span>
-                            <img src={sampleImage} alt="Corgi" />
-                        </div>
-                    </div>
-                </Fragment>
-                <Fragment slot="item-2">
-                    <div>
-                        <div class="relative">
-                            <span class="hidden absolute py-1.5 px-2.5 text-sm rounded-md bg-gray-900/70 top-2.5 right-2.5"></span>
+<Layout title="Specialty Repairs for Mountain Homes & Rentals | HandyMountain">
+  <div class="flex flex-col gap-16 pb-24 sm:gap-20 sm:pb-0">
 
-                            <img srcset={sampleImageSrcSet} alt="Corgi" />
-                        </div>
-                    </div>
-                </Fragment>
-            </Diff>
-        </section>
-    </div>
+    <!-- HERO -->
+    <section class="text-center">
+      <p class="mb-4 text-sm font-semibold tracking-widest uppercase text-primary">Our expertise</p>
+      <h1 class="max-w-3xl mx-auto mb-6">Specialty repairs, done right the first time</h1>
+      <p class="max-w-2xl mx-auto mb-10 text-lg text-slate-300 sm:text-xl">Furniture, doors and locks, windows, decks, cameras and appliances: the repairs that keep a mountain home or rental running.</p>
+      <a
+        data-cta="expertise-hero-call"
+        data-cta-position="above_fold"
+        data-cta-type="call"
+        href={PHONE_TEL}
+        class={`${callBtn} px-8 py-5 text-xl sm:text-2xl shadow-lg shadow-black/30`}
+      >
+        &#128222; Call {PHONE_DISPLAY}
+      </a>
+      <p class="mt-4 text-sm text-slate-400">{HOURS} · Serving our mountain communities</p>
+    </section>
+
+    <!-- ALL SERVICES -->
+    <section aria-labelledby="all">
+      <h2 id="all" class="mb-8 text-center">Choose a service</h2>
+      <ServiceCards items={items} ctaPrefix="expertise" />
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="px-6 py-12 text-center border rounded-xl bg-slate-900/70 border-slate-700">
+      <h2 class="mb-3">Don't see your project?</h2>
+      <p class="max-w-xl mx-auto mb-8 text-slate-300">
+        If it's broken, worn or weathered, we can probably fix it. Call and tell us about it.
+      </p>
+      <a
+        data-cta="expertise-final-call"
+        data-cta-position="below_fold"
+        data-cta-type="call"
+        href={PHONE_TEL}
+        class={`${callBtn} px-8 py-5 text-xl sm:text-2xl`}
+      >
+        &#128222; Call {PHONE_DISPLAY}
+      </a>
+      <p class="mt-6 text-sm">
+        <a data-cta="expertise-final-other" data-cta-position="below_fold" data-cta-type="link" href="/Home Owners" class="text-primary">See all home services &rarr;</a>
+      </p>
+    </section>
+  </div>
+
+  <!-- STICKY CALL BAR (phones only) -->
+  <div class="fixed inset-x-0 bottom-0 z-40 p-3 border-t sm:hidden bg-gray-950/95 border-slate-700 backdrop-blur">
+    <a
+      data-cta="expertise-sticky-call"
+      data-cta-position="above_fold"
+      data-cta-type="call"
+      href={PHONE_TEL}
+      class={`${callBtn} w-full px-4 py-4 text-lg`}
+    >
+      &#128222; Call {PHONE_DISPLAY}
+    </a>
+  </div>
 </Layout>
-
-<script>
-    const images = document.querySelectorAll<HTMLImageElement>('.image-diff img');
-
-    images.forEach((image) => {
-        if (image.complete) {
-            showImageSize(image);
-        } else {
-            image.addEventListener('load', () => {
-                showImageSize(image);
-            });
-        }
-    });
-
-    function showImageSize(image: HTMLImageElement) {
-        const imageEntry = window?.performance?.getEntriesByName(image.currentSrc)?.[0] as PerformanceResourceTiming;
-        if (imageEntry && imageEntry.encodedBodySize) {
-            const imageOverlay = image.previousElementSibling;
-            imageOverlay.classList.remove('hidden');
-            imageOverlay.textContent = `Size: ${Math.ceil(imageEntry.encodedBodySize / 1024)}KB`;
-        }
-    }
-</script>
