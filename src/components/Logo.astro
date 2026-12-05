@@ -3,39 +3,42 @@
 ---
 
 <svg
-    width="220"
+    width="304"
     height="50"
-    viewBox="0 0 220 50"
+    viewBox="0 0 304 50"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
     role="img"
     aria-label="HandyMountain"
 >
-    <g clip-path="url(#clip0_175_3110)">
-        <!-- Starburst (right-side bar removed) -->
-        <path d="M27.9828 49.0799V36.6502L28.2433 36.391H30.8459L31.1065 36.6502V49.0799L30.8459 49.3391H28.2433L27.9828 49.0799Z" fill="#fff"></path>
-        <path d="M27.9828 12.688V0.259198L28.2433 0H30.8459L31.1065 0.259198V12.688L30.8459 12.9472H28.2433L27.9828 12.688Z" fill="#fff"></path>
-        <path d="M16.6687 40.1195H16.3007L14.4605 38.2879V37.9217L18.7575 33.6477L20.7061 33.6486L20.9675 33.9069V35.8454L16.6687 40.1195Z" fill="#fff"></path>
-        <path d="M16.6669 9.21965H16.2988L14.4587 11.0513V11.4174L18.7557 15.6914L20.7042 15.6905L20.9657 15.4322V13.4937L16.6669 9.21965Z" fill="#fff"></path>
-        <path d="M0.260534 23.1157H17.9595L18.2201 23.3749V25.9642L17.9595 26.2234H0.260534L0 25.9642V23.3749L0.260534 23.1157Z" fill="#fff"></path>
-
-        <!-- Wordmark -->
-        <text
-            x="36"
-            y="34"
-            fill="white"
-            font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
-            font-size="23"
-            font-weight="700"
-            letter-spacing="0"
-        >
-            HandyMountain
-        </text>
+    <g stroke="#fff" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <!-- Teton Range skyline as seen from Jackson Hole (south to north, left to right):
+             foothills, Nez Perce, Middle Teton, Grand Teton, Mount Owen, Teewinot,
+             Mount St. John, then the flat-topped Mount Moran -->
+        <path
+            d="M0,46 L5,41 L9,38 L12,39 L16,31 L18,28 L20,32 L22,29 L25,22 L27,26 L29,25 L32,16 L35,7 L37,12 L39,16 L41,19 L43,14 L45,20 L48,15 L50,22 L53,28 L56,30 L59,28 L62,31 L65,27 L72,26 L75,30 L79,37 L83,46"
+            stroke-width="1.5"
+        ></path>
+        <!-- Snow couloirs / ridge detail -->
+        <path d="M35,7 L33.5,17 L35,24" stroke-width="1"></path>
+        <path d="M43,14 L42.5,21" stroke-width="1"></path>
+        <path d="M48,15 L47,23" stroke-width="1"></path>
+        <path d="M25,22 L24.5,28" stroke-width="1"></path>
+        <path d="M68,26.5 L67,32" stroke-width="1"></path>
+        <!-- Valley floor and Jackson Lake shoreline -->
+        <line x1="0" y1="49" x2="83" y2="49" stroke-width="1"></line>
+        <line x1="10" y1="46" x2="30" y2="46" stroke-width="0.8"></line>
+        <line x1="50" y1="46" x2="74" y2="46" stroke-width="0.8"></line>
     </g>
 
-    <defs>
-        <clipPath id="clip0_175_3110">
-            <rect width="220" height="49.3382" fill="white"></rect>
-        </clipPath>
-    </defs>
+    <!-- Wordmark – all caps, bottom-aligned (same treatment as HandyMSP) -->
+    <text
+        x="89"
+        y="48"
+        fill="white"
+        font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
+        font-size="22"
+        font-weight="700"
+        letter-spacing="0"
+    >HANDY MOUNTAIN</text>
 </svg>
