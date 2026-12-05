@@ -1,0 +1,442 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+/* =========================================================
+   EDIT ONLY THIS LIST — title + caption for each image
+   Keys must match EXACT filenames in:
+     /src/assets/expertise files/113/
+   ========================================================= */
+const texts: Record<string, { title: string; caption: string }> = {
+  // No images yet — drop files into the matching /src/assets/expertise files/ folder.
+};
+/* ===== END OF EDITABLE SECTION ===== */
+
+function byFilename(pathA: string, pathB: string) {
+  const name = (p: string) => p.split('/').pop() ?? p;
+  return name(pathA).localeCompare(name(pathB), undefined, { numeric: true, sensitivity: 'base' });
+}
+
+const raw = import.meta.glob<{ default: { src: string } }>(
+  '../../assets/expertise files/113/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
+  { eager: true }
+);
+
+const slides = Object.entries(raw)
+  .sort(([a], [b]) => byFilename(a, b))
+  .map(([path, mod]) => {
+    const filename = path.split('/').pop() ?? path;
+    const t = texts[filename] ?? { title: "", caption: "" };
+    return { src: mod.default.src, filename, title: t.title, caption: t.caption };
+  });
+
+const captionsJSON = JSON.stringify(slides.map(s => ({ title: s.title, caption: s.caption })));
+---
+<Layout title="Exterior Home Services Mountain Homes | HandyMountain">
+    <div class="flex flex-col gap-12 sm:gap-16">
+        <!-- HERO -->
+        <section class="rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 p-8 sm:p-12 text-center border border-slate-700">
+            <p class="text-blue-400 font-semibold text-sm uppercase tracking-widest mb-3">
+                Mountain Homes &amp; Cabins
+            </p>
+            <h1 class="text-3xl sm:text-4xl font-bold text-white mb-4">
+                Outside the House, Inside Your Standards
+            </h1>
+            <p class="text-lg text-slate-300 mb-8 max-w-2xl mx-auto">
+                Decks, fences, sheds, patios, gutters, garage doors, sunrooms and outdoor living — built to take mountain weather.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a data-cta="hero-quote" data-cta-position="above_fold" data-cta-type="quote" href="#quote"
+                   class="inline-block bg-blue-600 hover:bg-blue-500 text-white font-bold px-8 py-4 rounded-lg text-lg transition">
+                    Get Your Free Exterior Home Estimate
+                </a>
+                <a data-cta="hero-call" data-cta-position="above_fold" data-cta-type="call" href="tel:7609721009"
+                   class="inline-block bg-white hover:bg-slate-100 text-slate-900 font-bold px-8 py-4 rounded-lg text-lg transition">
+                    &#128222; 760-972-1009
+                </a>
+            </div>
+        </section>
+
+        <!-- PAIN POINTS -->
+        <section>
+            <h2 class="text-2xl font-bold text-white mb-8 text-center">Sound Familiar?</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div class="bg-slate-800 rounded-xl p-6 border border-slate-700">
+                    <h3 class="font-bold text-white text-lg mb-2">Deck, fence, or shed past its prime?</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">Rotten boards, leaning fences, and beat-up sheds are easy wins. We rebuild, repair, and refinish so the outside matches the inside.</p>
+                </div>
+                <div class="bg-slate-800 rounded-xl p-6 border border-slate-700">
+                    <h3 class="font-bold text-white text-lg mb-2">Gutters, roof, or trim leaking?</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">Mountain weather is brutal. We repair gutters, coat roofs, and fix trim before small problems become a wall full of mold.</p>
+                </div>
+                <div class="bg-slate-800 rounded-xl p-6 border border-slate-700">
+                    <h3 class="font-bold text-white text-lg mb-2">Want a real outdoor living space?</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">Pergolas, concrete patios, sunrooms, fire pits, and barbeques — all built and tied together by one crew.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHY HANDYMOUNTAIN -->
+        <section class="bg-slate-800 rounded-xl p-8 border border-slate-700">
+            <h2 class="text-2xl font-bold text-white mb-6 text-center">
+                Why Mountain Homeowners Choose HandyMountain
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="flex items-start gap-3">
+                    <span class="text-green-400 font-bold text-lg flex-shrink-0">&#10003;</span>
+                    <p class="text-slate-300 text-sm leading-relaxed">Serving mountain homes, cabins, and vacation rentals across our mountain communities</p>
+                </div>
+                <div class="flex items-start gap-3">
+                    <span class="text-green-400 font-bold text-lg flex-shrink-0">&#10003;</span>
+                    <p class="text-slate-300 text-sm leading-relaxed">Licensed, insured &amp; background-checked technicians</p>
+                </div>
+                <div class="flex items-start gap-3">
+                    <span class="text-green-400 font-bold text-lg flex-shrink-0">&#10003;</span>
+                    <p class="text-slate-300 text-sm leading-relaxed">Same-week appointments available</p>
+                </div>
+                <div class="flex items-start gap-3">
+                    <span class="text-green-400 font-bold text-lg flex-shrink-0">&#10003;</span>
+                    <p class="text-slate-300 text-sm leading-relaxed">100% satisfaction guarantee — or we make it right</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHAT WE HANDLE -->
+        <section>
+            <h2 class="text-2xl font-bold text-white mb-6">What We Handle</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="flex items-start gap-3 bg-slate-800 rounded-lg p-3 border border-slate-700">
+                    <span class="text-blue-400 font-bold flex-shrink-0">&#10003;</span>
+                    <span class="text-slate-300 text-sm">Deck building, repair & painting</span>
+                </div>
+                <div class="flex items-start gap-3 bg-slate-800 rounded-lg p-3 border border-slate-700">
+                    <span class="text-blue-400 font-bold flex-shrink-0">&#10003;</span>
+                    <span class="text-slate-300 text-sm">Fence installation, repair & painting</span>
+                </div>
+                <div class="flex items-start gap-3 bg-slate-800 rounded-lg p-3 border border-slate-700">
+                    <span class="text-blue-400 font-bold flex-shrink-0">&#10003;</span>
+                    <span class="text-slate-300 text-sm">Sheds — install, repair & assembly</span>
+                </div>
+                <div class="flex items-start gap-3 bg-slate-800 rounded-lg p-3 border border-slate-700">
+                    <span class="text-blue-400 font-bold flex-shrink-0">&#10003;</span>
+                    <span class="text-slate-300 text-sm">Concrete patio install & repair</span>
+                </div>
+                <div class="flex items-start gap-3 bg-slate-800 rounded-lg p-3 border border-slate-700">
+                    <span class="text-blue-400 font-bold flex-shrink-0">&#10003;</span>
+                    <span class="text-slate-300 text-sm">Gutter repair & cleaning</span>
+                </div>
+                <div class="flex items-start gap-3 bg-slate-800 rounded-lg p-3 border border-slate-700">
+                    <span class="text-blue-400 font-bold flex-shrink-0">&#10003;</span>
+                    <span class="text-slate-300 text-sm">Pergolas, awnings, sunrooms & fire pits</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACCORDION: SERVICE CATEGORIES -->
+        <section>
+            <h2 class="text-2xl font-bold text-white mb-2">All Exterior Home Services</h2>
+            <p class="text-slate-400 mb-6">Click any category below to expand.</p>
+            <div class="flex flex-col gap-3">
+                <details class="group bg-slate-800 rounded-xl border border-slate-700 overflow-hidden">
+                    <summary class="cursor-pointer list-none flex items-center justify-between gap-3 p-5 hover:bg-slate-700/40 transition">
+                        <span class="font-bold text-white text-lg">Sheds</span>
+                        <span class="text-blue-400 text-2xl font-bold flex-shrink-0 transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="px-5 pb-5 pt-1 border-t border-slate-700">
+                        <ul class="list-disc list-inside space-y-1 pl-1">
+                            <li class="text-slate-300 text-sm">Shed Installation</li>
+                            <li class="text-slate-300 text-sm">Shed Repair</li>
+                            <li class="text-slate-300 text-sm">Shed Assembly</li>
+                        </ul>
+                    </div>
+                </details>
+                <details class="group bg-slate-800 rounded-xl border border-slate-700 overflow-hidden">
+                    <summary class="cursor-pointer list-none flex items-center justify-between gap-3 p-5 hover:bg-slate-700/40 transition">
+                        <span class="font-bold text-white text-lg">Pergolas, Decks & Awnings</span>
+                        <span class="text-blue-400 text-2xl font-bold flex-shrink-0 transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="px-5 pb-5 pt-1 border-t border-slate-700">
+                        <ul class="list-disc list-inside space-y-1 pl-1">
+                            <li class="text-slate-300 text-sm">Pergola Installation</li>
+                            <li class="text-slate-300 text-sm">Deck Building</li>
+                            <li class="text-slate-300 text-sm">Deck Repair</li>
+                            <li class="text-slate-300 text-sm">Deck Painting</li>
+                            <li class="text-slate-300 text-sm">Awning Installation</li>
+                            <li class="text-slate-300 text-sm">Awning Repair</li>
+                        </ul>
+                    </div>
+                </details>
+                <details class="group bg-slate-800 rounded-xl border border-slate-700 overflow-hidden">
+                    <summary class="cursor-pointer list-none flex items-center justify-between gap-3 p-5 hover:bg-slate-700/40 transition">
+                        <span class="font-bold text-white text-lg">Fences</span>
+                        <span class="text-blue-400 text-2xl font-bold flex-shrink-0 transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="px-5 pb-5 pt-1 border-t border-slate-700">
+                        <ul class="list-disc list-inside space-y-1 pl-1">
+                            <li class="text-slate-300 text-sm">Fence Installation</li>
+                            <li class="text-slate-300 text-sm">Fence Repair</li>
+                            <li class="text-slate-300 text-sm">Fence Painting</li>
+                            <li class="text-slate-300 text-sm">Gate Repair</li>
+                        </ul>
+                    </div>
+                </details>
+                <details class="group bg-slate-800 rounded-xl border border-slate-700 overflow-hidden">
+                    <summary class="cursor-pointer list-none flex items-center justify-between gap-3 p-5 hover:bg-slate-700/40 transition">
+                        <span class="font-bold text-white text-lg">Generators & Solar Power</span>
+                        <span class="text-blue-400 text-2xl font-bold flex-shrink-0 transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="px-5 pb-5 pt-1 border-t border-slate-700">
+                        <ul class="list-disc list-inside space-y-1 pl-1">
+                            <li class="text-slate-300 text-sm">Generator Installation</li>
+                            <li class="text-slate-300 text-sm">Solar Panel Installation</li>
+                            <li class="text-slate-300 text-sm">EV Charger Installation</li>
+                            <li class="text-slate-300 text-sm">Solar Pool Heater Installation</li>
+                            <li class="text-slate-300 text-sm">Solar Water Heater Installation</li>
+                            <li class="text-slate-300 text-sm">Off Grid Solar System Assembly</li>
+                        </ul>
+                    </div>
+                </details>
+                <details class="group bg-slate-800 rounded-xl border border-slate-700 overflow-hidden">
+                    <summary class="cursor-pointer list-none flex items-center justify-between gap-3 p-5 hover:bg-slate-700/40 transition">
+                        <span class="font-bold text-white text-lg">Doors & Windows</span>
+                        <span class="text-blue-400 text-2xl font-bold flex-shrink-0 transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="px-5 pb-5 pt-1 border-t border-slate-700">
+                        <ul class="list-disc list-inside space-y-1 pl-1">
+                            <li class="text-slate-300 text-sm">Exterior and Interior Door Installation</li>
+                            <li class="text-slate-300 text-sm">Window Installation</li>
+                            <li class="text-slate-300 text-sm">Retractable Screen Installation</li>
+                            <li class="text-slate-300 text-sm">Window Well Cover Installation</li>
+                            <li class="text-slate-300 text-sm">Outdoor Window Shade Installation</li>
+                            <li class="text-slate-300 text-sm">Exterior Shutter Installation</li>
+                            <li class="text-slate-300 text-sm">Exterior Shutter Repair</li>
+                            <li class="text-slate-300 text-sm">Hurricane Shutter Installation</li>
+                            <li class="text-slate-300 text-sm">Storm Shutter Removal</li>
+                            <li class="text-slate-300 text-sm">Storm Shutter Repair</li>
+                            <li class="text-slate-300 text-sm">Window and Door Screen Repair</li>
+                            <li class="text-slate-300 text-sm">Glass Replacement</li>
+                        </ul>
+                    </div>
+                </details>
+                <details class="group bg-slate-800 rounded-xl border border-slate-700 overflow-hidden">
+                    <summary class="cursor-pointer list-none flex items-center justify-between gap-3 p-5 hover:bg-slate-700/40 transition">
+                        <span class="font-bold text-white text-lg">Garage & Carport</span>
+                        <span class="text-blue-400 text-2xl font-bold flex-shrink-0 transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="px-5 pb-5 pt-1 border-t border-slate-700">
+                        <ul class="list-disc list-inside space-y-1 pl-1">
+                            <li class="text-slate-300 text-sm">Garage Door & Opener Installation</li>
+                            <li class="text-slate-300 text-sm">Garage Door & Opener Repair</li>
+                            <li class="text-slate-300 text-sm">Custom Garage Storage</li>
+                            <li class="text-slate-300 text-sm">Garage Remodel</li>
+                            <li class="text-slate-300 text-sm">Carport Assembly</li>
+                        </ul>
+                    </div>
+                </details>
+                <details class="group bg-slate-800 rounded-xl border border-slate-700 overflow-hidden">
+                    <summary class="cursor-pointer list-none flex items-center justify-between gap-3 p-5 hover:bg-slate-700/40 transition">
+                        <span class="font-bold text-white text-lg">Outdoor Living</span>
+                        <span class="text-blue-400 text-2xl font-bold flex-shrink-0 transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="px-5 pb-5 pt-1 border-t border-slate-700">
+                        <ul class="list-disc list-inside space-y-1 pl-1">
+                            <li class="text-slate-300 text-sm">Artificial Grass Installation</li>
+                            <li class="text-slate-300 text-sm">Barbeque Assembly</li>
+                            <li class="text-slate-300 text-sm">Patio Furniture Assembly</li>
+                            <li class="text-slate-300 text-sm">Fire Pit Installation</li>
+                            <li class="text-slate-300 text-sm">Play Set Assembly</li>
+                        </ul>
+                    </div>
+                </details>
+                <details class="group bg-slate-800 rounded-xl border border-slate-700 overflow-hidden">
+                    <summary class="cursor-pointer list-none flex items-center justify-between gap-3 p-5 hover:bg-slate-700/40 transition">
+                        <span class="font-bold text-white text-lg">Patio & Sunroom</span>
+                        <span class="text-blue-400 text-2xl font-bold flex-shrink-0 transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="px-5 pb-5 pt-1 border-t border-slate-700">
+                        <ul class="list-disc list-inside space-y-1 pl-1">
+                            <li class="text-slate-300 text-sm">Concrete Patio Installation</li>
+                            <li class="text-slate-300 text-sm">Concrete Patio Repair</li>
+                            <li class="text-slate-300 text-sm">Sunroom Installation</li>
+                            <li class="text-slate-300 text-sm">Sunroom Repair</li>
+                        </ul>
+                    </div>
+                </details>
+                <details class="group bg-slate-800 rounded-xl border border-slate-700 overflow-hidden">
+                    <summary class="cursor-pointer list-none flex items-center justify-between gap-3 p-5 hover:bg-slate-700/40 transition">
+                        <span class="font-bold text-white text-lg">Gutters & Roof</span>
+                        <span class="text-blue-400 text-2xl font-bold flex-shrink-0 transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="px-5 pb-5 pt-1 border-t border-slate-700">
+                        <ul class="list-disc list-inside space-y-1 pl-1">
+                            <li class="text-slate-300 text-sm">Gutter Repair</li>
+                            <li class="text-slate-300 text-sm">Roof Coating</li>
+                            <li class="text-slate-300 text-sm">Gutter Cleaning</li>
+                        </ul>
+                    </div>
+                </details>
+                <details class="group bg-slate-800 rounded-xl border border-slate-700 overflow-hidden">
+                    <summary class="cursor-pointer list-none flex items-center justify-between gap-3 p-5 hover:bg-slate-700/40 transition">
+                        <span class="font-bold text-white text-lg">Outdoor Water Systems</span>
+                        <span class="text-blue-400 text-2xl font-bold flex-shrink-0 transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="px-5 pb-5 pt-1 border-t border-slate-700">
+                        <ul class="list-disc list-inside space-y-1 pl-1">
+                            <li class="text-slate-300 text-sm">Water Fountain Installation</li>
+                            <li class="text-slate-300 text-sm">Water Fountain Maintenance</li>
+                            <li class="text-slate-300 text-sm">Pond Installation</li>
+                        </ul>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- FULL SERVICE LIST -->
+        <section class="bg-slate-800 rounded-xl p-8 border border-slate-700">
+            <h2 class="text-xl font-bold text-white mb-4">Full List of Services We Offer</h2>
+            <ul class="columns-1 sm:columns-2 gap-x-10 list-disc list-inside space-y-1">
+                    <li class="text-slate-300 text-sm">Shed Installation, Repair & Assembly</li>
+                    <li class="text-slate-300 text-sm">Pergola, Deck & Awning Installation/Repair</li>
+                    <li class="text-slate-300 text-sm">Fence Installation, Repair & Painting</li>
+                    <li class="text-slate-300 text-sm">Gate Repair</li>
+                    <li class="text-slate-300 text-sm">Generator, Solar Panel & EV Charger Installation</li>
+                    <li class="text-slate-300 text-sm">Exterior Door & Window Installation</li>
+                    <li class="text-slate-300 text-sm">Retractable Screen Installation</li>
+                    <li class="text-slate-300 text-sm">Storm Shutter Installation/Repair</li>
+                    <li class="text-slate-300 text-sm">Garage Door & Opener Installation/Repair</li>
+                    <li class="text-slate-300 text-sm">Garage Remodel</li>
+                    <li class="text-slate-300 text-sm">Artificial Grass Installation</li>
+                    <li class="text-slate-300 text-sm">Fire Pit Installation</li>
+                    <li class="text-slate-300 text-sm">Patio Furniture & Barbeque Assembly</li>
+                    <li class="text-slate-300 text-sm">Play Set Assembly</li>
+                    <li class="text-slate-300 text-sm">Concrete Patio Installation & Repair</li>
+                    <li class="text-slate-300 text-sm">Sunroom Installation & Repair</li>
+                    <li class="text-slate-300 text-sm">Gutter Repair & Cleaning</li>
+                    <li class="text-slate-300 text-sm">Roof Coating</li>
+                    <li class="text-slate-300 text-sm">Water Fountain & Pond Installation</li>
+            </ul>
+        </section>
+
+        <!-- TESTIMONIAL -->
+        <section class="border-l-4 border-blue-500 pl-6 py-2">
+            <blockquote class="text-slate-200 text-lg italic mb-2">
+                "New deck, fresh fence stain, gutter repair, and a fire pit — our backyard finally feels like a destination." — Andrew T.
+            </blockquote>
+        </section>
+
+                <!-- PHOTO CAROUSEL -->
+        {slides.length > 0 && (
+          <section aria-label="Project photos">
+            <h2 class="text-xl font-semibold text-white mb-6">Our Work</h2>
+            <div id="c113-root" class="relative overflow-hidden rounded-2xl bg-white/5 ring-1 ring-white/10 select-none" tabindex="0" aria-roledescription="carousel">
+              <div id="c113-track" class="flex transition-transform duration-500 ease-in-out will-change-transform" aria-live="polite">
+                {slides.map((s, i) => (
+                  <div class="min-w-full" role="group" aria-roledescription="slide" aria-label={`Photo ${i + 1} of ${slides.length}`} aria-hidden={i !== 0}>
+                    <img src={s.src} alt={s.title || s.filename} class="w-full object-cover" style="max-height: 30rem; object-position: center;" loading="eager" decoding="async" />
+                  </div>
+                ))}
+              </div>
+              <div id="c113-overlay" class="absolute left-0 right-0 bottom-0 px-6 sm:px-8 pt-16 pb-10 bg-gradient-to-t from-black/85 via-black/60 to-transparent text-white pointer-events-none">
+                <h3 id="c113-title" class="text-lg sm:text-2xl font-semibold mb-1"></h3>
+                <p id="c113-caption" class="text-sm sm:text-base opacity-90 leading-snug"></p>
+              </div>
+              {slides.length > 1 && (
+                <>
+                  <button id="c113-prev" aria-label="Previous photo" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-black/75 text-white text-2xl font-bold flex items-center justify-center transition z-10">&lsaquo;</button>
+                  <button id="c113-next" aria-label="Next photo" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-black/75 text-white text-2xl font-bold flex items-center justify-center transition z-10">&rsaquo;</button>
+                  <div id="c113-dots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 flex-wrap justify-center max-w-xs z-10" role="tablist" aria-label="Select photo">
+                    {slides.map((_, i) => (
+                      <button role="tab" data-idx={String(i)} aria-label={`Photo ${i + 1}`} aria-selected={String(i === 0)} class={['dot w-2 h-2 rounded-full transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white', i === 0 ? 'bg-white scale-125' : 'bg-white/40']} />
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+            <p id="c113-counter" class="text-center text-sm opacity-40 mt-3">1 / {slides.length}</p>
+          </section>
+        )}
+
+        <!-- LEAD FORM -->
+        <section id="quote" class="bg-slate-800 rounded-xl p-8 sm:p-10 border border-slate-700">
+            <h2 class="text-2xl font-bold text-white mb-1">Get Your Free Exterior Home Estimate</h2>
+            <p class="text-slate-400 mb-6">Free visit. No obligation. Same-week scheduling available.</p>
+            <form name="exterior-home" method="POST" data-netlify="true" class="flex flex-col gap-4">
+                <input type="hidden" name="form-name" value="exterior-home" />
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <input type="text"  name="name"  placeholder="Your Name"     required
+                           class="bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 text-white placeholder-slate-400 focus:outline-none focus:border-blue-500" />
+                    <input type="tel"   name="phone" placeholder="Phone Number"  required
+                           class="bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 text-white placeholder-slate-400 focus:outline-none focus:border-blue-500" />
+                </div>
+                <input type="email" name="email" placeholder="Email Address" required
+                       class="bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 text-white placeholder-slate-400 focus:outline-none focus:border-blue-500" />
+                <input type="text" name="address" placeholder="Service Address (City + Zip)"
+                       class="bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 text-white placeholder-slate-400 focus:outline-none focus:border-blue-500" />
+                <textarea name="description" placeholder="Describe what needs to be done..." rows="3" required
+                          class="bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 text-white placeholder-slate-400 focus:outline-none focus:border-blue-500"></textarea>
+                <button data-cta="form-submit" data-cta-position="below_fold" data-cta-type="form" type="submit"
+                        class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-8 py-4 rounded-lg text-lg transition">
+                    Get My Free Estimate
+                </button>
+            </form>
+        </section>
+    </div>
+    <script type="application/json" id="c113-data" set:html={captionsJSON}></script>
+</Layout>
+
+<script>
+  function initCarousel(prefix) {
+    const track = document.getElementById(`${prefix}-track`);
+    const root = document.getElementById(`${prefix}-root`);
+    const prevBtn = document.getElementById(`${prefix}-prev`);
+    const nextBtn = document.getElementById(`${prefix}-next`);
+    const counter = document.getElementById(`${prefix}-counter`);
+    const titleEl = document.getElementById(`${prefix}-title`);
+    const captionEl = document.getElementById(`${prefix}-caption`);
+    const dataEl = document.getElementById(`${prefix}-data`);
+    const captions = dataEl ? JSON.parse(dataEl.textContent || '[]') : [];
+    const dots = document.querySelectorAll(`#${prefix}-dots .dot`);
+    const slides = track ? Array.from(track.children) : [];
+    if (!track || slides.length === 0) return;
+    const total = slides.length;
+    let current = 0; let timer;
+    function updateCaption(i) {
+      const c = captions[i] || { title: '', caption: '' };
+      if (titleEl) titleEl.textContent = c.title || '';
+      if (captionEl) captionEl.textContent = c.caption || '';
+    }
+    function goTo(index) {
+      current = ((index % total) + total) % total;
+      track.style.transform = `translateX(-${current * 100}%)`;
+      slides.forEach((s, i) => s.setAttribute('aria-hidden', String(i !== current)));
+      dots.forEach((d, i) => {
+        const active = i === current;
+        d.classList.toggle('bg-white', active);
+        d.classList.toggle('scale-125', active);
+        d.classList.toggle('bg-white/40', !active);
+        d.setAttribute('aria-selected', String(active));
+      });
+      if (counter) counter.textContent = `${current + 1} / ${total}`;
+      updateCaption(current);
+    }
+    updateCaption(0);
+    if (slides.length <= 1) return;
+    function startAuto() { clearInterval(timer); timer = setInterval(() => goTo(current + 1), 5000); }
+    prevBtn?.addEventListener('click', () => { goTo(current - 1); startAuto(); });
+    nextBtn?.addEventListener('click', () => { goTo(current + 1); startAuto(); });
+    dots.forEach((d) => d.addEventListener('click', () => { goTo(Number(d.dataset.idx)); startAuto(); }));
+    root?.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { goTo(current - 1); startAuto(); }
+      if (e.key === 'ArrowRight') { goTo(current + 1); startAuto(); }
+    });
+    root?.addEventListener('mouseenter', () => clearInterval(timer));
+    root?.addEventListener('mouseleave', startAuto);
+    let touchStartX = 0;
+    root?.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    root?.addEventListener('touchend', (e) => {
+      const diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) { goTo(diff > 0 ? current + 1 : current - 1); startAuto(); }
+    }, { passive: true });
+    startAuto();
+  }
+  initCarousel('c113');
+</script>
