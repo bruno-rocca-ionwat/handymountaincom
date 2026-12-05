@@ -47,7 +47,7 @@ export const GET: APIRoute = async ({ url, locals }) => {
     const store = inquiryStore(locals);
     const found = await getInquiry(store, ref);
     if (!found || last4(found.inquiry.phone) !== phone4) {
-        return json({ error: 'No inquiry matches that reference and phone number.' }, 404);
+        return json({ error: 'No inquiry matches that reference and phone number. Check the last 4 digits of the phone number you typed on the form.' }, 404);
     }
     const { inquiry } = found;
     return json({

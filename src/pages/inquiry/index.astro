@@ -113,6 +113,9 @@ const input = 'w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 
     (document.getElementById('done-text') as HTMLAnchorElement).href = `sms:7609721009?&body=${encodeURIComponent(ref + ' - ')}`;
     (document.getElementById('done-email') as HTMLAnchorElement).href = `mailto:bruno@handymountain.com?subject=${encodeURIComponent(ref)}`;
     (document.getElementById('done-status') as HTMLAnchorElement).href = `/inquiry/status?ref=${encodeURIComponent(ref)}`;
+    // Lets the status page fill in the phone digits itself, so the customer needn't retype them.
+    const phone4 = String(new FormData(form).get('phone') ?? '').replace(/\D/g, '').slice(-4);
+    try { sessionStorage.setItem('inquiry-last', JSON.stringify({ ref, phone4 })); } catch {}
     document.getElementById('copy-ref')!.onclick = (e) => {
       navigator.clipboard?.writeText(ref);
       (e.currentTarget as HTMLElement).textContent = 'Copied';
