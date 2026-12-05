@@ -16,9 +16,9 @@ const sampleImageSrcSet = [640, 1280, 2048]
 const sizes = '(max-width: 1024px) 100vw, 1024px';
 
 const astroImageSnippet = `
-## Using the built-in Astro &lt;Image /&gt; component
+## Ask us about our Seasonal Programs. 
 
-Astro's \`Image\` component will automatically use Netlify Image CDN to serve optimized images.
+The more you use us, your price goes down. We like to keep our customers happy and always be there for them. Our seasonal programs enable both of us to build a relationship that always has us available for you. We pride ourselves and being available 24/7 for our clients. 
 
 ~~~jsx
 ---
@@ -55,19 +55,15 @@ detection, so format is set to WebP.
 `;
 ---
 
-<Layout title="Image CDN">
+<Layout title="Let us be your handyman">
     <div class="flex flex-col gap-12 sm:gap-16">
         <section>
-            <h1>Image CDN</h1>
+            <h1>Let us be your guy</h1>
         </section>
         <section>
             <Markdown content={astroImageSnippet} class="mb-8" />
             <figure>
                 <Image src={corgi} alt="Corgi" class="border-2 border-white rounded-lg" />
-                <figcaption class="mt-2 text-sm italic">
-                    Credit: photo by <a href="https://unsplash.com/@alvannee">Alvan Nee</a> on
-                    <a href="https://unsplash.com/photos/long-coated-white-and-brown-dog-lvFlpqEvuRM"> Unsplash </a>
-                </figcaption>
             </figure>
         </section>
         <section>
