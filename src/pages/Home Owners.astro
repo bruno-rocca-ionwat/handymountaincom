@@ -1,115 +1,161 @@
 ---
-import { Image } from 'astro:assets';
-import corgi from '../assets/corgi.jpg';
-import Diff from '../components/Diff.astro';
-import Markdown from '../components/Markdown.astro';
 import Layout from '../layouts/Layout.astro';
+import ServiceCards from '../components/ServiceCards.astro';
 
-const sampleImage = '/images/corgi.jpg';
+/* Summary of every page in the For homeowners dropdown. Edit the cards here;
+   each links to /Expertise/{n}. */
+const PHONE_DISPLAY = '760-972-1009';
+const PHONE_TEL = 'tel:7609721009';
+const HOURS = 'Mon–Sat, 7am–7pm';
 
-const forceWebP = process.env.NODE_ENV = "development";
-const sampleImageSrcSet = [640, 1280, 2048]
-    .map((size) => {
-        return `/.netlify/images?url=${sampleImage}&w=${size}${forceWebP ? '&fm=webp' : ''} ${size}w`;
-    })
-    .join(', ');
-const sizes = '(max-width: 1024px) 100vw, 1024px';
+const items = [
+  {
+    "n": 101,
+    "label": "Flooring",
+    "title": "Beautiful Floors, Expertly Installed",
+    "summary": "Carpet, vinyl plank, and tile flooring installation across our mountain communities — done right the first time."
+  },
+  {
+    "n": 102,
+    "label": "Bathroom",
+    "title": "Beautiful Bathrooms, Built to Last",
+    "summary": "Full bathroom remodels, tub-to-shower conversions, fixture upgrades, and accessibility installations across our mountain communities."
+  },
+  {
+    "n": 103,
+    "label": "Doors & Windows",
+    "title": "Tighter, Quieter, Better-Looking Doors & Windows",
+    "summary": "Replacement windows, exterior doors, garage doors, blinds, and storm protection — installed clean and weather-tight."
+  },
+  {
+    "n": 104,
+    "label": "Heating & Cooling",
+    "title": "Comfortable Home, Every Season",
+    "summary": "Furnace and AC installation, ductless mini splits, thermostats, ventilation, and gas line work across our mountain communities."
+  },
+  {
+    "n": 105,
+    "label": "Water Heaters & Treatment",
+    "title": "Hot Water When You Need It, Clean Water Always",
+    "summary": "Tank, tankless, heat pump and solar water heaters — plus whole-home water treatment, installed by licensed pros."
+  },
+  {
+    "n": 106,
+    "label": "Electrical & Lighting",
+    "title": "Safe, Modern, Beautifully Lit",
+    "summary": "Licensed electricians for panel upgrades, wiring, lighting, EV chargers, generators, and smart-home installations across our mountain communities."
+  },
+  {
+    "n": 107,
+    "label": "Storage Solutions",
+    "title": "Custom Storage That Actually Works",
+    "summary": "Custom closets, pantries, garage storage, home offices, mudrooms, and Murphy beds designed and installed to fit your space."
+  },
+  {
+    "n": 108,
+    "label": "Painting & Patching",
+    "title": "Walls, Trim & Ceilings — Done Right",
+    "summary": "Interior and exterior painting, drywall repair, wall texturing, stucco, and trim work across our mountain communities."
+  },
+  {
+    "n": 109,
+    "label": "Appliances Repair",
+    "title": "Appliances Installed Clean, Working Right",
+    "summary": "Refrigerators, ranges, dishwashers, washers, dryers and more — installed and repaired by experienced technicians."
+  },
+  {
+    "n": 110,
+    "label": "Assembly & Mounting",
+    "title": "Mounted, Assembled, Done.",
+    "summary": "TV mounting, furniture & playset assembly, shed builds, shelf and picture hanging — fast, level, and clean."
+  },
+  {
+    "n": 111,
+    "label": "Plumbing",
+    "title": "Plumbing Fixed Right, the First Time",
+    "summary": "Leak repairs, drains, pipes, water lines, sump pumps, sewer & septic — licensed plumbers serving our mountain communities."
+  },
+  {
+    "n": 112,
+    "label": "Smart Home Repair",
+    "title": "A Smarter, Simpler Home",
+    "summary": "Smart doorbells, locks, thermostats, switches, dimmers and home energy monitors — installed and configured for you."
+  },
+  {
+    "n": 113,
+    "label": "Exterior Home Repair",
+    "title": "Outside the House, Inside Your Standards",
+    "summary": "Decks, fences, sheds, patios, gutters, garage doors, sunrooms and outdoor living — built to take mountain weather."
+  },
+  {
+    "n": 114,
+    "label": "Kitchen",
+    "title": "Kitchens That Work the Way You Cook",
+    "summary": "Full kitchen remodels, cabinet refacing, countertops, backsplash, plumbing, and pantry build-outs across our mountain communities."
+  }
+];
 
-const astroImageSnippet = `
-## Ask us about our Seasonal Programs. 
-
-The more you use us, your price goes down. We like to keep our customers happy and always be there for them. Our seasonal programs enable both of us to build a relationship that always has us available for you. We pride ourselves and being available 24/7 for our clients. 
-
-~~~jsx
+const callBtn =
+  'inline-flex items-center justify-center gap-2 rounded-lg bg-primary text-primary-content font-bold no-underline transition hover:bg-primary/85';
 ---
-import { Image } from 'astro:assets';
-import corgi from '../assets/corgi.jpg';
----
-// Later in your markup...
-<Image src={corgi} alt="Corgi" /* ... additional props */ />
-~~~
-`;
 
-const originalVsCdnSnippet = `
-## Original vs. optimized image: can you tell the difference?
+<Layout title="Home Services for Mountain Homes & Cabins | HandyMountain">
+  <div class="flex flex-col gap-16 pb-24 sm:gap-20 sm:pb-0">
 
-In the code below, a regular \`<img>\` tag is used in both cases for a framework-agnostic example. 
-Note that aside from Astro's \`Image\` or rolling your own \`<img>\` tags, you can also use the excellent [unpic-img](https://unpic.pics/) package.
+    <!-- HERO -->
+    <section class="text-center">
+      <p class="mb-4 text-sm font-semibold tracking-widest uppercase text-primary">For homeowners</p>
+      <h1 class="max-w-3xl mx-auto mb-6">Every home service your mountain home needs</h1>
+      <p class="max-w-2xl mx-auto mb-10 text-lg text-slate-300 sm:text-xl">From floors and bathrooms to heating, plumbing and decks, one team handles it all. Pick a service to see what we do.</p>
+      <a
+        data-cta="homeowners-hero-call"
+        data-cta-position="above_fold"
+        data-cta-type="call"
+        href={PHONE_TEL}
+        class={`${callBtn} px-8 py-5 text-xl sm:text-2xl shadow-lg shadow-black/30`}
+      >
+        &#128222; Call {PHONE_DISPLAY}
+      </a>
+      <p class="mt-4 text-sm text-slate-400">{HOURS} · Serving our mountain communities</p>
+    </section>
 
-~~~jsx
-// <== On the left, the original image
-<img src="/images/corgi.jpg" alt="Corgi" />
+    <!-- ALL SERVICES -->
+    <section aria-labelledby="all">
+      <h2 id="all" class="mb-8 text-center">Choose a service</h2>
+      <ServiceCards items={items} ctaPrefix="homeowners" />
+    </section>
 
-// ==> On the right, explicitly using Netlify Image CDN endpoint for a responsive image
-<img 
-  srcSet="${sampleImageSrcSet}"
-  sizes="${sizes}" 
-  alt="Corgi" 
-/>
-~~~
-`;
+    <!-- FINAL CTA -->
+    <section class="px-6 py-12 text-center border rounded-xl bg-slate-900/70 border-slate-700">
+      <h2 class="mb-3">Don't see your project?</h2>
+      <p class="max-w-xl mx-auto mb-8 text-slate-300">
+        If it's broken, worn or weathered, we can probably fix it. Call and tell us about it.
+      </p>
+      <a
+        data-cta="homeowners-final-call"
+        data-cta-position="below_fold"
+        data-cta-type="call"
+        href={PHONE_TEL}
+        class={`${callBtn} px-8 py-5 text-xl sm:text-2xl`}
+      >
+        &#128222; Call {PHONE_DISPLAY}
+      </a>
+      <p class="mt-6 text-sm">
+        <a data-cta="homeowners-final-other" data-cta-position="below_fold" data-cta-type="link" href="/Expertise" class="text-primary">See our specialty repairs &rarr;</a>
+      </p>
+    </section>
+  </div>
 
-const devModeWarning = `
-In local development, optimization is performed locally without automatic format
-detection, so format is set to WebP.
-`;
----
-
-<Layout title="Let us be your handyman">
-    <div class="flex flex-col gap-12 sm:gap-16">
-        <section>
-            <h1>Let us be your guy</h1>
-        </section>
-        <section>
-            <Markdown content={astroImageSnippet} class="mb-8" />
-            <figure>
-                <Image src={corgi} alt="Corgi" class="border-2 border-white rounded-lg" />
-            </figure>
-        </section>
-        <section>
-            <Markdown content={originalVsCdnSnippet} class="mb-8" />
-            <Diff class="border-2 border-white rounded-lg image-diff aspect-3/2">
-                <Fragment slot="item-1">
-                    <div>
-                        <div class="relative">
-                            <span class="hidden absolute py-1.5 px-2.5 text-sm rounded-md bg-gray-900/70 top-2.5 left-2.5"></span>
-                            <img src={sampleImage} alt="Corgi" />
-                        </div>
-                    </div>
-                </Fragment>
-                <Fragment slot="item-2">
-                    <div>
-                        <div class="relative">
-                            <span class="hidden absolute py-1.5 px-2.5 text-sm rounded-md bg-gray-900/70 top-2.5 right-2.5"></span>
-
-                            <img srcset={sampleImageSrcSet} alt="Corgi" />
-                        </div>
-                    </div>
-                </Fragment>
-            </Diff>
-        </section>
-    </div>
+  <!-- STICKY CALL BAR (phones only) -->
+  <div class="fixed inset-x-0 bottom-0 z-40 p-3 border-t sm:hidden bg-gray-950/95 border-slate-700 backdrop-blur">
+    <a
+      data-cta="homeowners-sticky-call"
+      data-cta-position="above_fold"
+      data-cta-type="call"
+      href={PHONE_TEL}
+      class={`${callBtn} w-full px-4 py-4 text-lg`}
+    >
+      &#128222; Call {PHONE_DISPLAY}
+    </a>
+  </div>
 </Layout>
-
-<script>
-    const images = document.querySelectorAll<HTMLImageElement>('.image-diff img');
-
-    images.forEach((image) => {
-        if (image.complete) {
-            showImageSize(image);
-        } else {
-            image.addEventListener('load', () => {
-                showImageSize(image);
-            });
-        }
-    });
-
-    function showImageSize(image: HTMLImageElement) {
-        const imageEntry = window?.performance?.getEntriesByName(image.currentSrc)?.[0] as PerformanceResourceTiming;
-        if (imageEntry && imageEntry.encodedBodySize) {
-            const imageOverlay = image.previousElementSibling;
-            imageOverlay.classList.remove('hidden');
-            imageOverlay.textContent = `Size: ${Math.ceil(imageEntry.encodedBodySize / 1024)}KB`;
-        }
-    }
-</script>
